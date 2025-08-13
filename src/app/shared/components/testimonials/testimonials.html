@@ -1,0 +1,94 @@
+<section class="testimonials-section">
+
+  <div class="container">
+    @if(this.testData.header){
+    <div class="section-header">
+      <h2>{{testData.header.title}}</h2>
+      <p>{{testData.header.subtitle}}</p>
+    </div>
+  }
+    <div class="testimonials-carousel">
+      <div class="testimonials-track" [style.transform]="'translateX(' + (-currentTestimonial() * 100) + '%)'">
+        <!-- Testimonial 1 -->
+         @for(test of testData?.testCarou?.testimonialTrack; track test){
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="quote-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 21C3 17.4 3 14.8 3 12.2C3 9.6 4.8 7.8 7.4 7.8C8.2 7.8 9 8 9.8 8.4L8.4 6C7.6 4.8 6.2 4.2 4.8 4.2C2.2 4.2 0 6.4 0 9V21H3Z" fill="currentColor"/>
+                <path d="M15 21C15 17.4 15 14.8 15 12.2C15 9.6 16.8 7.8 19.4 7.8C20.2 7.8 21 8 21.8 8.4L20.4 6C19.6 4.8 18.2 4.2 16.8 4.2C14.2 4.2 12 6.4 12 9V21H15Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <p class="testimonial-text">
+              {{test.desc}}
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="{{test.img}}" alt="Candy Bars" />
+              </div>
+              <div class="author-info">
+                <h4>{{test.author}}</h4>
+                <p>{{test.role}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+     </div> 
+
+      <!-- Navigation -->
+      <div class="testimonials-nav">
+        <button 
+          class="nav-btn prev-btn" 
+          (click)="previousTestimonial()"
+          [disabled]="currentTestimonial() === 0"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        
+        <div class="testimonials-dots">
+          @for( test of testData?.testCarou?.testimonialTrack ; track $index){
+          <button 
+            class="dot"
+            [class.active]="currentTestimonial() === $index"
+            (click)="goToTestimonial($index)"
+          ></button>
+          }
+        </div>
+        
+        <button 
+          class="nav-btn next-btn" 
+          (click)="nextTestimonial()"
+          [disabled]="currentTestimonial() === this.testData?.testCarou?.testimonialTrack.length - 1"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stat-item">
+        <h3>10+</h3>
+        <p>Years Experience</p>
+      </div>
+      <div class="stat-item">
+        <h3>500+</h3>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat-item">
+        <h3>1000+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Support Available</p>
+      </div>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,232 @@
+<div class="order-management">
+  <div class="management-header">
+    <div class="header-content">
+      <h1>Order Management</h1>
+      <p class="header-subtitle">Manage and process customer orders</p>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="management-filters">
+    <div class="filter-group">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" 
+               placeholder="Search by Order ID, Customer..." 
+               [(ngModel)]="searchTerm"
+               (input)="filterOrders()">
+      </div>
+      
+      <select [(ngModel)]="selectedStatus" (change)="filterOrders()">
+        <option value="">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="processing">Processing</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+
+      <input type="date" [(ngModel)]="selectedDate" (change)="filterOrders()">
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="orders-table">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of filteredOrders(); trackBy: trackByOrderId">
+            <td class="order-id-cell">
+              <a (click)="viewOrder(order)">{{ order.id }}</a>
+            </td>
+            <td class="customer-cell">
+              <div class="customer-info">
+                <h4>{{ order.customerName }}</h4>
+                <p>{{ order.customerEmail }}</p>
+              </div>
+            </td>
+            <td>{{ order.date | date:	'medium' }}</td>
+            <td class="total-cell">${{ order.total | number:	'1.2-2' }}</td>
+            <td>
+              <span class="status-badge" [attr.data-status]="order.status">
+                {{ order.status }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button class="action-btn view" 
+                        (click)="viewOrder(order)"
+                        title="View Order">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+                <button class="action-btn edit" 
+                        (click)="editOrder(order)"
+                        title="Edit Order">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button class="action-btn delete" 
+                        (click)="deleteOrder(order)"
+                        title="Delete Order">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="m3 6 3 18h12l3-18"/>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <div class="pagination-info">
+      Showing {{ getStartIndex() + 1 }}-{{ getEndIndex() }} of {{ totalOrders() }} orders
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-btn" 
+              [disabled]="currentPage() === 1"
+              (click)="goToPage(currentPage() - 1)">
+        Previous
+      </button>
+      
+      <button *ngFor="let page of getPageNumbers()" 
+              class="pagination-btn"
+              [class.active]="page === currentPage()"
+              (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      
+      <button class="pagination-btn" 
+              [disabled]="currentPage() === totalPages()"
+              (click)="goToPage(currentPage() + 1)">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Detail Modal -->
+<div *ngIf="showOrderDetailModal()" class="modal-overlay" (click)="closeOrderDetailModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Order Details - {{ selectedOrder()?.id }}</h2>
+      <button class="modal-close" (click)="closeOrderDetailModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="modal-body" *ngIf="selectedOrder() as order">
+      <div class="order-details-grid">
+        <!-- Customer Information -->
+        <div class="detail-section">
+          <h3>Customer Information</h3>
+          <p><strong>Name:</strong> {{ order.customerName }}</p>
+          <p><strong>Email:</strong> {{ order.customerEmail }}</p>
+          <p><strong>Phone:</strong> {{ order.shippingAddress.phone }}</p>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="detail-section">
+          <h3>Shipping Address</h3>
+          <p>{{ order.shippingAddress.addressLine1 }}</p>
+          <p *ngIf="order.shippingAddress.addressLine2">{{ order.shippingAddress.addressLine2 }}</p>
+          <p>{{ order.shippingAddress.city }}, {{ order.shippingAddress.state }} {{ order.shippingAddress.zipCode }}</p>
+          <p>{{ order.shippingAddress.country }}</p>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="detail-section">
+          <h3>Order Summary</h3>
+          <p><strong>Date:</strong> {{ order.date | date:	'fullDate' }}</p>
+          <p><strong>Status:</strong> 
+            <span class="status-badge" [attr.data-status]="order.status">
+              {{ order.status }}
+            </span>
+          </p>
+          <p><strong>Subtotal:</strong> ${{ order.subtotal | number:	'1.2-2' }}</p>
+          <p><strong>Shipping:</strong> ${{ order.shipping | number:	'1.2-2' }}</p>
+          <p><strong>Tax:</strong> ${{ order.tax | number:	'1.2-2' }}</p>
+          <p><strong>Total:</strong> ${{ order.total | number:	'1.2-2' }}</p>
+        </div>
+
+        <!-- Order Items -->
+        <div class="detail-section full-width">
+          <h3>Order Items ({{ order.items.length }})</h3>
+          <div class="order-items-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of order.items">
+                  <td class="product-cell">
+                    <div class="product-info">
+                      <img [src]="item.image" [alt]="item.name" class="product-image">
+                      <div class="product-details">
+                        <h4>{{ item.name }}</h4>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ item.sku }}</td>
+                  <td>${{ item.price | number:	'1.2-2' }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>${{ (item.price * item.quantity) | number:	'1.2-2' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Update -->
+      <div class="status-update-section">
+        <h3>Update Order Status</h3>
+        <div class="status-update-controls">
+          <select [(ngModel)]="newStatus">
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-primary" (click)="updateOrderStatus()">Update Status</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeOrderDetailModal()">Close</button>
+      <button class="btn btn-primary">Print Invoice</button>
+    </div>
+  </div>
+</div>
+

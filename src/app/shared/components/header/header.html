@@ -1,0 +1,49 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <nav class="nav">
+      <!-- Logo -->
+      <div class="nav-brand" routerLink="/Home">
+        <a class="brand-link" (click)="closeMenu()">
+          <img style="width: 150px; height: 50px;" src="assets/images/liftednet-logo.png" alt="liftednet-logo">
+        </a>
+      </div>
+
+      <!-- Combined Navigation -->
+      <div class="nav-menu" [class.nav-menu-open]="isMenuOpen()">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a routerLink="/home"  routerLinkActive="nav-link-active" (click)="closeMenu()" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/shop"   routerLinkActive="nav-link-active" (click)="closeMenu()" class="nav-link">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/services" routerLinkActive="nav-link-active" (click)="closeMenu()" class="nav-link">Services</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/about" routerLinkActive="nav-link-active" (click)="closeMenu()" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/contact" routerLinkActive="nav-link-active" (click)="closeMenu()" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button class="nav-toggle" 
+              [class.nav-toggle-active]="isMenuOpen()"
+              *ngIf="responsiveService.isMobile() || responsiveService.isTablet()"
+              (click)="toggleMenu()">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Overlay -->
+  <div class="nav-overlay" 
+       [class.nav-overlay-active]="isMenuOpen()"
+       *ngIf="responsiveService.isMobile() || responsiveService.isTablet()"
+       (click)="closeMenu()"></div>
+</header>

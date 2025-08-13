@@ -1,0 +1,24 @@
+<div class="vendor-showcase">
+  <div class="vendor-showcase-header">
+      <h2>Our Trusted Partners</h2>
+      <p class="subtitle">Discover products from these premium suppliers</p>
+      <a routerLink="/shop" class="view-all-btn">View All Products</a>
+  </div>
+  
+  <div class="vendor-showcase-container">
+      <div class="vendor-swiper-container">
+          <!-- First set of vendors -->
+           @for (vendor of vendors; track vendor) {
+          <div class="swiper-slide">
+              <div class="vendor-logo" [style.--default-bg]="'url(' + vendor.logo + ')'" [style.--hover-bg]="'url(' + vendor.hoverLogo + ')'"></div>
+          </div>
+        }
+          <!-- Duplicate set for seamless loop -->
+          @for (vendor of vendors; track vendor) {
+            <div class="swiper-slide">
+                <div class="vendor-logo" [style.--default-bg]="'url(' + vendor.logo + ')'" [style.--hover-bg]="'url(' + vendor.hoverLogo + ')'"></div>
+            </div>
+          }  
+      </div>
+  </div>
+</div>

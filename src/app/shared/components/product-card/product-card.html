@@ -1,0 +1,93 @@
+<div class="product-card" (click)="onProductClick()">
+  <div class="product-image">
+    <img [src]="product.images[0]" [alt]="product.name" />
+    
+    <!-- Product badges
+    <div class="product-badges">
+      <span class="badge badge-new" *ngIf="product.isNew">New</span>
+      <span class="badge badge-sale" *ngIf="product.isOnSale">Sale</span>
+      <span class="badge badge-featured" *ngIf="product.isFeatured">Featured</span>
+    </div>
+
+    Quick actions
+    <div class="product-actions">
+      <button 
+        class="action-btn"
+        (click)="onAddToCart($event)"
+        [disabled]="!product.inStock"
+        title="Add to Cart"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      
+      <button 
+        class="action-btn"
+        (click)="onQuickView($event)"
+        title="Quick View"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div> -->
+
+    <!-- Stock indicator -->
+    <div class="stock-indicator" *ngIf="!product.inStock">
+      Out of Stock
+    </div>
+  </div>
+
+  <div class="product-info">
+    <div class="product-category">{{ product.category.name }}</div>
+    <h3 class="product-name">{{ product.name }}</h3>
+    <!-- <p class="product-description">{{ product.shortDescription }}</p> -->
+    
+    <!-- Rating
+    <div class="product-rating">
+      <div class="stars">
+        <span 
+          *ngFor="let star of [1,2,3,4,5]; let i = index"
+          class="star"
+          [class.filled]="i < product.rating"
+        >
+          ★
+        </span>
+      </div>
+      <span class="rating-text">({{ product.reviewCount }})</span>
+    </div> -->
+
+    <!-- Features -->
+    <div class="product-features">
+      <span 
+        *ngFor="let feature of product.features"
+        class="feature-tag"
+      >
+        {{ feature }}
+      </span>
+    </div>
+
+    <!-- Price -->
+    <!-- <div class="product-price">
+      <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
+      <span 
+        *ngIf="product.originalPrice && product.originalPrice > product.price"
+        class="original-price"
+      >
+        ${{ product.originalPrice | number:'1.2-2' }}
+      </span>
+    </div>
+
+    Stock status
+    <div class="stock-status" [class.low-stock]="product.stockQuantity <= 5 && product.inStock">
+      <span *ngIf="product.inStock && product.stockQuantity > 5">In Stock</span>
+      <span *ngIf="product.inStock && product.stockQuantity <= 5">Only {{ product.stockQuantity }} left</span>
+      <span *ngIf="!product.inStock">Out of Stock</span>
+    </div>
+  </div> -->
+</div>
+

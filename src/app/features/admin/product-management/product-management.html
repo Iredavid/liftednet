@@ -1,0 +1,503 @@
+<div class="product-management">
+  <div class="management-header">
+    <div class="header-content">
+      <h1>Product Management</h1>
+      <p class="header-subtitle">Manage your product catalog</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="openAddModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2v20m10-10H2" />
+        </svg>
+        Add New Product
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="management-filters">
+    <div class="filter-group">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="text" placeholder="Search products..." [ngModel]="searchTerm()"
+          (ngModelChange)="updateSearchTerm($event)">
+      </div>
+
+      <select [ngModel]="selectedCategory()" (ngModelChange)="updateCategoryFilter($event)">
+        <option value="all">All Categories</option>
+        <option *ngFor="let category of this.productService.categories" [value]="category.id">{{ category.name }}
+        </option>
+      </select>
+
+      <select [ngModel]="selectedStatus()" (ngModelChange)="updateStatusFilter($event)">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="low-stock">Low Stock</option>
+        <option value="out-of-stock">Out of Stock</option>
+      </select>
+    </div>
+
+    <div class="view-controls">
+      <button class="view-btn" [class.active]="viewMode() === 'table'" (click)="setViewMode('table')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+        </svg>
+      </button>
+      <button class="view-btn" [class.active]="viewMode() === 'grid'" (click)="setViewMode('grid')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Products Table View -->
+  <div *ngIf="viewMode() === 'table'" class="products-table">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll()">
+            </th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of filteredProducts()">
+            <td>
+              <input type="checkbox" [checked]="isProductSelected(product.id)"
+                (change)="toggleProductSelection(product.id)">
+            </td>
+            <td class="product-cell">
+              <div class="product-info">
+                <img [src]="product.images?.[0] || '/assets/images/placeholder-product.jpg'" [alt]="product.name"
+                  class="product-image">
+                <div class="product-details">
+                  <h4>{{ product.name }}</h4>
+                  <p>SKU: {{ product.id }}</p>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="category-badge" [attr.data-category]="product.category.id">
+                {{ getCategoryName(product.category) }}
+              </span>
+            </td>
+            <td class="price-cell">
+              <span class="current-price">{{ formatPrice(product.price) }}</span>
+              <span *ngIf="product.originalPrice && product.originalPrice > product.price" class="original-price">{{
+                formatPrice(product.originalPrice) }}</span>
+            </td>
+            <td class="stock-cell">
+              <span class="stock-count" [class.low-stock]="product.stockQuantity <= 5"
+                [class.out-of-stock]="product.stockQuantity === 0">
+                {{ product.stockQuantity }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge" [class]="getStatusClass(product)">
+                {{ getStatusText(product) }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button class="action-btn edit" (click)="openEditModal(product)" title="Edit Product">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                  </svg>
+                </button>
+                <button class="action-btn duplicate" (click)="duplicateProduct(product)" title="Duplicate Product">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                  </svg>
+                </button>
+                <button class="action-btn delete" (click)="deleteProduct(product)" title="Delete Product">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="m3 6 3 18h12l3-18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Products Grid View -->
+  <div *ngIf="viewMode() === 'grid'" class="products-grid">
+    <div *ngFor="let product of filteredProducts()" class="product-grid-item">
+      <div class="product-card">
+        <div class="card-header">
+          <input type="checkbox" [checked]="isProductSelected(product.id)" (change)="toggleProductSelection(product.id)"
+            class="card-checkbox">
+          <div class="card-actions">
+            <button class="action-btn" (click)="openEditModal(product)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </button>
+            <button class="action-btn" (click)="deleteProduct(product)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="m3 6 3 18h12l3-18" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-image">
+          <img [src]="product.images?.[0] || '/assets/images/placeholder-product.jpg'" [alt]="product.name">
+          <span class="status-badge" [class]="getStatusClass(product)">
+            {{ getStatusText(product) }}
+          </span>
+        </div>
+
+        <div class="card-content">
+          <h4>{{ product.name }}</h4>
+          <p class="product-sku">SKU: {{ product.id }}</p>
+          <div class="product-price">
+            <span class="current-price">{{ formatPrice(product.price) }}</span>
+            <span *ngIf="product.originalPrice && product.originalPrice > product.price" class="original-price">{{
+              formatPrice(product.originalPrice) }}</span>
+          </div>
+          <div class="product-meta">
+            <span class="category-badge" [attr.data-category]="product.category.id">
+              {{ getCategoryName(product.category.id) }}
+            </span>
+            <span class="stock-count" [class.low-stock]="product.stockQuantity <= 5"
+              [class.out-of-stock]="product.stockQuantity === 0">
+              {{ product.stockQuantity }} in stock
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Actions -->
+  <div *ngIf="selectedProducts().length > 0" class="bulk-actions">
+    <div class="bulk-info">
+      {{ selectedProducts().length }} product(s) selected
+    </div>
+    <div class="bulk-buttons">
+      <button class="btn btn-secondary" (click)="bulkUpdateStatus('active')">
+        Mark as Active
+      </button>
+      <button class="btn btn-secondary" (click)="bulkUpdateStatus('inactive')">
+        Mark as Inactive
+      </button>
+      <button class="btn btn-danger" (click)="bulkDelete()">
+        Delete Selected
+      </button>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <div class="pagination-info">
+      Showing 1-{{ filteredProducts().length }} of {{ filteredProducts().length }} products
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-btn" [disabled]="true">
+        Previous
+      </button>
+
+      <button class="pagination-btn active">
+        1
+      </button>
+
+      <button class="pagination-btn" [disabled]="true">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div *ngIf="showAddModal() || showEditModal()" class="modal-overlay" (click)="closeModals()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ isEditMode() ? 'Edit Product' : 'Add New Product' }}</h2>
+      <button class="modal-close" (click)="closeModals()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <form [formGroup]="productForm" (ngSubmit)="saveProduct()" class="modal-body">
+      <div class="form-grid">
+        <!-- Basic Information -->
+        <div class="form-section">
+          <h3>Basic Information</h3>
+
+          <div class="form-group">
+            <label for="productName">Product Name *</label>
+            <input type="text" id="productName" formControlName="name"
+              [class.error]="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+              placeholder="e.g. Cisco Catalyst 2960-X Series Switch">
+            <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched" class="error-message">
+              Product name is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productShortDescription">Short Description *</label>
+            <input type="text" id="productShortDescription" formControlName="shortDescription"
+              placeholder="Brief product summary"
+              [class.error]="productForm.get('shortDescription')?.invalid && productForm.get('shortDescription')?.touched">
+            <div *ngIf="productForm.get('shortDescription')?.invalid && productForm.get('shortDescription')?.touched"
+              class="error-message">
+              Short description is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productDescription">Full Description *</label>
+            <textarea id="productDescription" formControlName="description" rows="4"
+              placeholder="Detailed product description"
+              [class.error]="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+            </textarea>
+            <div *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched"
+              class="error-message">
+              Product description is required
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productCategory">Category *</label>
+              <select id="productCategory" formControlName="category"
+                [class.error]="productForm.get('category')?.invalid && productForm.get('category')?.touched">
+                <option value="">Select Category</option>
+                <option *ngFor="let category of categories()" [value]="category.name">{{ category.name }}</option>
+              </select>
+              <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched"
+                class="error-message">
+                Category is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productTags">Tags *</label>
+              <input type="text" id="productTags" formControlName="tags"
+                placeholder="Comma-separated tags (cisco, switch, enterprise)"
+                [class.error]="productForm.get('tags')?.invalid && productForm.get('tags')?.touched">
+              <div *ngIf="productForm.get('tags')?.invalid && productForm.get('tags')?.touched" class="error-message">
+                Tags are required
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="form-section">
+          <h3>Pricing</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productPrice">Price *</label>
+              <input type="number" id="productPrice" formControlName="price"
+                [class.error]="productForm.get('price')?.invalid && productForm.get('price')?.touched" 
+                step="0.01" min="0" placeholder="1299.99">
+              <div *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched" class="error-message">
+                <span *ngIf="productForm.get('price')?.errors?.['required']">Price is required</span>
+                <span *ngIf="productForm.get('price')?.errors?.['min']">Price must be at least 1000</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productOriginalPrice">Original Price *</label>
+              <input type="number" id="productOriginalPrice" formControlName="originalPrice" 
+                step="0.01" min="0" placeholder="1499.99"
+                [class.error]="productForm.get('originalPrice')?.invalid && productForm.get('originalPrice')?.touched">
+              <div *ngIf="productForm.get('originalPrice')?.invalid && productForm.get('originalPrice')?.touched"
+                class="error-message">
+                <span *ngIf="productForm.get('originalPrice')?.errors?.['required']">Original price is required</span>
+                <span *ngIf="productForm.get('originalPrice')?.errors?.['min']">Original price must be at least 1000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" formControlName="isOnSale">
+                <span class="checkmark"></span>
+                On Sale
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" formControlName="isFeatured">
+                <span class="checkmark"></span>
+                Featured Product
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory -->
+        <div class="form-section">
+          <h3>Inventory</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productStock">Stock Quantity *</label>
+              <input type="number" id="productStock" formControlName="stockQuantity"
+                [class.error]="productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched"
+                min="0" placeholder="15">
+              <div *ngIf="productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched"
+                class="error-message">
+                <span *ngIf="productForm.get('stockQuantity')?.errors?.['required']">Stock quantity is required</span>
+                <span *ngIf="productForm.get('stockQuantity')?.errors?.['min']">Stock quantity must be at least 1</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" formControlName="inStock">
+                <span class="checkmark"></span>
+                In Stock
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media -->
+        <div class="form-section">
+          <h3>Media</h3>
+
+          <div class="form-group">
+            <label>Product Images *</label>
+            <div class="image-upload-container">
+              <!-- Display existing images -->
+              <div formArrayName="images">
+                @for(imageControl of imagesArray.controls; track $index) {
+                <div class="image-preview" [formGroupName]="$index">
+                  <img [src]="imageControl.get('url')?.value" class="preview-image" alt="Product image">
+                  <button type="button" class="remove-image" (click)="removeImage($index)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+                }
+              </div>
+
+              <!-- Upload button -->
+              <label class="upload-btn">
+                <input type="file" multiple accept="image/*" style="display: none;" (change)="onFileSelect($event)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 5v14m-7-7h14" />
+                </svg>
+                Add Images
+              </label>
+            </div>
+            <div *ngIf="imagesArray.invalid && imagesArray.touched" class="error-message">
+              At least one product image is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Features & Specifications -->
+        <div class="form-section">
+          <h3>Features & Specifications</h3>
+          
+          <div class="form-group">
+            <label>Key Features *</label>
+            <div class="multi-input-container" formArrayName="features">
+              @for(feature of featuresArray.controls; track $index){
+              <div class="feature-input-row">
+                <input type="text" [formControlName]="$index" 
+                  placeholder="e.g. 24 Gigabit Ethernet ports"
+                  [class.error]="feature.invalid && feature.touched">
+                <button type="button" class="remove-btn" (click)="removeFeature($index)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                  Remove
+                </button>
+              </div>
+              }
+              <button type="button" class="add-btn" (click)="addFeature()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 5v14m-7-7h14" />
+                </svg>
+                Add Feature
+              </button>
+            </div>
+            <div *ngIf="featuresArray.invalid && featuresArray.touched" class="error-message">
+              At least one feature is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Specifications *</label>
+            <div class="specs-container" formArrayName="specifications">
+              @for(spec of specifications.controls; track $index) {
+              <div class="spec-item" [formGroupName]="$index">
+                <div class="form-row">
+                  <div class="form-group">
+                    <input type="text" formControlName="name" 
+                      placeholder="Name (e.g. Ports)"
+                      [class.error]="spec.get('name')?.invalid && spec.get('name')?.touched">
+                    <div *ngIf="spec.get('name')?.invalid && spec.get('name')?.touched" class="error-message">
+                      Specification name is required
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <input type="text" formControlName="value" 
+                      placeholder="Value (e.g. 24 x Gigabit Ethernet)"
+                      [class.error]="spec.get('value')?.invalid && spec.get('value')?.touched">
+                    <div *ngIf="spec.get('value')?.invalid && spec.get('value')?.touched" class="error-message">
+                      Specification value is required
+                    </div>
+                  </div>
+                  <button type="button" class="remove-btn" (click)="removeSpec($index)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              }
+              <button type="button" class="add-btn" (click)="addSpec()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 5v14m-7-7h14" />
+                </svg>
+                Add Specification
+              </button>
+            </div>
+            <div *ngIf="specifications.invalid && specifications.touched" class="error-message">
+              At least one specification is required
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModals()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
+          <span *ngIf="!isSaving()">{{ isEditMode() ? 'Update Product' : 'Add Product' }}</span>
+          <span *ngIf="isSaving()">Saving...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

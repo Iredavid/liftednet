@@ -1,0 +1,63 @@
+<div class="services-page">
+  @if(isLoading ){
+    <div class="spinner-container">
+    <div class="spinner">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    </div>
+  }
+  <!-- Hero Section -->
+   @if(this.serviceData.servicesHero){
+  <section class="services-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">{{this.serviceData.servicesHero.title}}</h1>
+        <p class="hero-subtitle">{{this.serviceData.servicesHero.subtitle}}</p>
+      </div>
+    </div>
+  </section>
+   }
+  <!-- Services Grid Section -->
+   @if(this.serviceData?.servicesGridSection){
+  <section class="services-grid-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{this.serviceData.servicesGridSection.title}}</h2>
+        <p>{{this.serviceData.servicesGridSection.subtitle}}</p>
+      </div>
+      <div class="services-grid">
+        @for( service of this.serviceData.servicesGridSection.servicesGrid; track service){
+        <div class="service-item">
+          <div class="service-icon" [innerHtml]="getSanitizedSvg(service.img)">
+          </div>
+          <h3>{{service.name}}</h3>
+          <p>{{service.desc}}</p>
+          <ul>
+            @for( feature of service.options; track feature){
+            <li>{{feature}}</li>
+            }
+          </ul>
+          <a routerLink={{service.route.routeLink}} class="btn btn-outline">{{service.route.text}}</a>
+        </div>
+      }
+      </div>
+    </div>
+  </section>
+   }
+  <!-- CTA Section -->
+   @if(this.serviceData?.cta){
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>{{this.serviceData?.cta.title}}</h2>
+        <p>{{this.serviceData?.cta.subtitle}}</p>
+        <a routerLink="this.serviceData?.cta.route.routeLink" class="btn btn-primary">{{this.serviceData?.cta.route?.text}}</a>
+      </div>
+    </div>
+  </section>
+}
+</div>
+

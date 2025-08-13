@@ -1,0 +1,124 @@
+<div class="about-page">
+  @if(isLoading ){
+  <div class="spinner-container">
+    <div class="spinner">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+  }
+  <!-- Hero Section -->
+  @if(aboutData.hero){
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">{{aboutData?.hero?.title}}</h1>
+        <p class="hero-subtitle">{{ aboutData?.hero?.subtitle }}</p>
+        <div class="hero-stats">
+          @for ( stat of aboutData?.hero?.stats; track stat) {
+          <div class="stat-item">
+            <span class="stat-number">{{ stat?.number }}</span>
+            <span class="stat-label">{{ stat?.label }}</span>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  }
+  <!-- Mission Section -->
+  @if(aboutData.mission){
+  <section class="mission-section">
+    <div class="container">
+      <div class="section-content">
+        <div class="content-grid">
+          <div class="text-content">
+            <h2>{{aboutData?.mission?.title}}</h2>
+            <div class="point-item">
+              @for ( contents of aboutData.mission.content; track contents) {
+              <p class="lead">{{contents}}</p>
+              }
+            </div>
+            <div class="mission-points">
+              @for ( point of aboutData?.mission?.missionPoints; track point) {
+              <div class="point-item">
+                <div [innerHtml]="getSanitizedSvg(point.svg)"></div>
+                <span>{{point.point}}</span>
+              </div>
+              }
+            </div>
+          </div>
+          <div class="image-content">
+            <img [ngSrc]="aboutData.mission.missionImg" width="800" height="600" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  }
+  <!-- Team Section -->
+  @if(aboutData.team){
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{aboutData.team.title}}</h2>
+        <p>{{aboutData.team.subtitle}}</p>
+      </div>
+      <div class="team-grid">
+        @for ( member of aboutData.team.teamMembers; track member) {
+        <div class="team-member">
+          <div class="member-image">
+            <div class="avatar-placeholder" [innerHtml]="getSanitizedSvg(member.memberSvg)">
+            </div>
+          </div>
+          <div class="member-info">
+            <h3>{{member.name}}</h3>
+            <p class="member-role">{{member.role}}</p>
+            <p class="member-bio">{{member.bio}}</p>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+  }
+  <!-- Values Section -->
+  @if(aboutData.values){
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{aboutData.values.title}}</h2>
+        <p>{{aboutData.values.subtitle}}</p>
+      </div>
+      <div class="values-grid">
+        @for ( value of aboutData.values.valueItem; track value) {
+        <div class="value-item">
+          <div class="value-icon" [innerHtml]="getSanitizedSvg(value.icon)">
+          </div>
+          <h3>{{value.name}}</h3>
+          <p>{{value.desc}}</p>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+  }
+  <!-- CTA Section -->
+  @if(aboutData.cta){
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>{{aboutData.cta.title}}</h2>
+        <p>{{aboutData.cta.subtitle}}</p>
+        <div class="cta-buttons">
+          @for ( button of aboutData.cta.options; track button) {
+          <a routerLink="button.route" class="btn btn-primary">{{button.name}}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  }
+</div>

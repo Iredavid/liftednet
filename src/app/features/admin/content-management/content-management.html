@@ -1,0 +1,184 @@
+<div class="content-management">
+  <div class="management-header">
+    <div class="header-content">
+      <h1>Content Management</h1>
+      <p class="header-subtitle">Manage website pages and content blocks</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="openContentModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 4v16m-8-8h16"/>
+        </svg>
+        Add New Content
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="management-filters">
+    <div class="filter-group">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" 
+               placeholder="Search by Title, Type..." 
+               [(ngModel)]="searchTerm"
+               (input)="filterContent()">
+      </div>
+      
+      <select [(ngModel)]="selectedType" (change)="filterContent()">
+        <option value="">All Types</option>
+        <option value="text">Text Block</option>
+        <option value="image">Image Block</option>
+        <option value="html">HTML Block</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Content Table -->
+  <div class="content-table">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Last Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let content of filteredContent(); trackBy: trackByContentId">
+            <td>{{ content.title }}</td>
+            <td>
+              <span class="content-type-badge" [attr.data-type]="content.type">
+                {{ content.type }}
+              </span>
+            </td>
+            <td>{{ content.lastUpdated | date:	'medium' }}</td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button class="action-btn edit" 
+                        (click)="editContent(content)"
+                        title="Edit Content">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button class="action-btn delete" 
+                        (click)="deleteContent(content)"
+                        title="Delete Content">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="m3 6 3 18h12l3-18"/>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <div class="pagination-info">
+      Showing {{ getStartIndex() + 1 }}-{{ getEndIndex() }} of {{ totalContent() }} content blocks
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-btn" 
+              [disabled]="currentPage() === 1"
+              (click)="goToPage(currentPage() - 1)">
+        Previous
+      </button>
+      
+      <button *ngFor="let page of getPageNumbers()" 
+              class="pagination-btn"
+              [class.active]="page === currentPage()"
+              (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      
+      <button class="pagination-btn" 
+              [disabled]="currentPage() === totalPages()"
+              (click)="goToPage(currentPage() + 1)">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Content Modal -->
+<div *ngIf="showContentModal()" class="modal-overlay" (click)="closeContentModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ isEditMode() ? 'Edit Content' : 'Add New Content' }}</h2>
+      <button class="modal-close" (click)="closeContentModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <form [formGroup]="contentForm" (ngSubmit)="saveContent()">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input id="title" type="text" formControlName="title" placeholder="e.g., Homepage Hero Text">
+          <div *ngIf="contentForm.get('title')?.invalid && contentForm.get('title')?.touched" class="error-message">
+            Title is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Content Type</label>
+          <select id="type" formControlName="type">
+            <option value="">Select Type</option>
+            <option value="text">Text Block</option>
+            <option value="image">Image Block</option>
+            <option value="html">HTML Block</option>
+          </select>
+          <div *ngIf="contentForm.get('type')?.invalid && contentForm.get('type')?.touched" class="error-message">
+            Content Type is required.
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="contentForm.get('type')?.value === 'text'">
+          <label for="content-text">Content Text</label>
+          <textarea id="content-text" formControlName="content" rows="5" placeholder="Enter text content..."></textarea>
+          <div *ngIf="contentForm.get('content')?.invalid && contentForm.get('content')?.touched" class="error-message">
+            Content is required.
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="contentForm.get('type')?.value === 'image'">
+          <label for="content-image">Image URL</label>
+          <input id="content-image" type="text" formControlName="content" placeholder="Enter image URL...">
+          <div *ngIf="contentForm.get('content')?.invalid && contentForm.get('content')?.touched" class="error-message">
+            Image URL is required.
+          </div>
+          <div class="image-preview" *ngIf="contentForm.get('content')?.value">
+            <img [src]="contentForm.get('content')?.value" alt="Content Image">
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="contentForm.get('type')?.value === 'html'">
+          <label for="content-html">HTML Content</label>
+          <textarea id="content-html" formControlName="content" rows="10" placeholder="Enter HTML content..."></textarea>
+          <div *ngIf="contentForm.get('content')?.invalid && contentForm.get('content')?.touched" class="error-message">
+            HTML Content is required.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeContentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="contentForm.invalid">{{ isEditMode() ? 'Save Changes' : 'Add Content' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,23 @@
+<div class="home-page">
+  @if(isLoading){
+    <div class="spinner-container">
+    <div class="spinner">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    </div>
+  }
+  <div [style.display]="isLoading ? 'none' : 'block'">
+  <!-- Hero Slider Section -->
+  <app-hero-slider (dataLoaded)="onChildDataLoaded()"></app-hero-slider>
+  <!-- Enhanced Services Grid -->
+  <app-services-grid (dataLoaded)="onChildDataLoaded()"></app-services-grid>
+  <!-- Testimonials Section -->
+  <app-testimonials (dataLoaded)="onChildDataLoaded()"></app-testimonials>
+  <!-- Newsletter Signup -->
+  <app-newsletter></app-newsletter>
+  </div>
+</div>
+

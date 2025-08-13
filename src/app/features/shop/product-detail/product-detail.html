@@ -1,0 +1,276 @@
+<div class="product-detail-page" *ngIf="product()">
+  <div class="container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="separator">/</span>
+      <a routerLink="/shop">Shop</a>
+      <span class="separator">/</span>
+      <span class="current">{{ product()?.name }}</span>
+    </nav>
+
+    <div class="product-detail-content">
+      <!-- Product Images -->
+      <div class="product-images">
+        <div class="main-image">
+          <img [src]="selectedImage()" [alt]="product()?.name" />
+          <!-- <div class="image-badges">
+            <span *ngIf="product()?.isNew" class="badge new">New</span>
+            <span *ngIf="product()?.isOnSale" class="badge sale">Sale</span>
+            <span *ngIf="product()?.isFeatured" class="badge featured">Featured</span>
+          </div> -->
+        </div>
+        <div class="thumbnail-images">
+          <button 
+            *ngFor="let image of product()?.images; let i = index"
+            class="thumbnail"
+            [class.active]="selectedImageIndex() === i"
+            (click)="selectImage(i)">
+            <img [src]="image" [alt]="product()?.name + ' image ' + (i + 1)" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Information -->
+      <div class="product-info">
+        <h1 class="product-title">{{ product()?.name }}</h1>
+        
+        <!-- Rating and Reviews -->
+        <!-- <div class="rating-section">
+          <div class="stars">
+            <span *ngFor="let star of getStarArray(product()?.rating || 0)" 
+                  class="star" 
+                  [class.filled]="star <= (product()?.rating || 0)">★</span>
+          </div>
+          <span class="rating-text">({{ product()?.reviewCount }} reviews)</span>
+        </div> -->
+
+        <!-- Price -->
+        <!-- <div class="price-section">
+          <span class="current-price">${{ product()?.price }}</span>
+          <span *ngIf="product()?.originalPrice && (product()?.originalPrice || 0) > (product()?.price || 0)" 
+                class="original-price">${{ product()?.originalPrice }}</span>
+          <span *ngIf="product()?.isOnSale" class="discount">
+            Save ${{ (product()?.originalPrice || 0) - (product()?.price || 0) }}
+          </span>
+        </div> -->
+
+        <!-- Stock Status -->
+        <div class="stock-status">
+          <span [class]="getStockClass(product()?.stockQuantity || 0)">
+            {{ getStockText(product()?.stockQuantity || 0) }}
+          </span>
+        </div>
+
+        <!-- Product Description -->
+        <div class="product-description">
+          <p>{{ product()?.description }}</p>
+        </div>
+
+        <!-- Product Features -->
+        <div class="product-features" *ngIf="product()?.features?.length">
+          <h3>Key Products:</h3>
+          <ul>
+            <li *ngFor="let feature of product()?.features">{{ feature }}</li>
+          </ul>
+        </div>
+
+        <!-- Quantity and Add to Cart -->
+        <div class="purchase-section">
+          <!-- <div class="quantity-selector">
+            <label for="quantity">Quantity:</label>
+            <div class="quantity-controls">
+              <button type="button" 
+                      class="quantity-btn" 
+                      (click)="decreaseQuantity()"
+                      [disabled]="quantity() <= 1">-</button>
+              <input type="number" 
+                     id="quantity"
+                     [value]="quantity()" 
+                     (input)="updateQuantity($event)"
+                     min="1" 
+                     [max]="product()?.stockQuantity || 1" />
+              <button type="button" 
+                      class="quantity-btn" 
+                      (click)="increaseQuantity()"
+                      [disabled]="quantity() >= (product()?.stockQuantity || 1)">+</button>
+            </div>
+          </div> -->
+
+          <div class="action-buttons">
+            <button class="btn add-to-cart" 
+                    (click)="reqProduct()"
+                    [disabled]="(product()?.stockQuantity || 0) === 0 || isAddingToCart()">
+              <span *ngIf="!isAddingToCart()">Request for Product</span>
+              <span *ngIf="isAddingToCart()">Adding...</span>
+            </button>
+            <!-- <button class="btn btn-secondary buy-now" 
+                    (click)="buyNow()"
+                    [disabled]="(product()?.stockQuantity || 0) === 0">
+              Buy Now
+            </button> -->
+          </div>
+        </div>
+
+        <!-- Product Specifications -->
+        <!-- <div class="product-specs" *ngIf="product()?.specifications">
+          <h3>Specifications:</h3>
+          <div class="specs-grid">
+            <div *ngFor="let spec of getSpecificationEntries(product()?.specifications)" 
+                 class="spec-item">
+              <span class="spec-label">{{ spec.key }}:</span>
+              <span class="spec-value">{{ spec.value }}</span>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- Product Tabs -->
+    <!-- <div class="product-tabs">
+      <div class="tab-headers">
+        <button *ngFor="let tab of tabs; let i = index"
+                class="tab-header"
+                [class.active]="activeTab() === i"
+                (click)="setActiveTab(i)">
+          {{ tab.title }}
+        </button>
+      </div>
+      
+      <div class="tab-content">
+        <div *ngIf="activeTab() === 0" class="tab-panel">
+          <h3>Product Description</h3>
+          <p>{{ product()?.description }}</p>
+          <div *ngIf="product()?.features?.length" class="features-list">
+            <h4>Features:</h4>
+            <ul>
+              <li *ngFor="let feature of product()?.features">{{ feature }}</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div *ngIf="activeTab() === 1" class="tab-panel">
+          <h3>Specifications</h3>
+          <div class="specs-table">
+            <div *ngFor="let spec of getSpecificationEntries(product()?.specifications)" 
+                 class="spec-row">
+              <div class="spec-label">{{ spec.key }}</div>
+              <div class="spec-value">{{ spec.value }}</div>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="activeTab() === 2" class="tab-panel">
+          <h3>Reviews ({{ product()?.reviewCount }})</h3>
+          <div class="reviews-summary">
+            <div class="average-rating">
+              <span class="rating-number">{{ product()?.rating }}</span>
+              <div class="stars">
+                <span *ngFor="let star of getStarArray(product()?.rating || 0)" 
+                      class="star" 
+                      [class.filled]="star <= (product()?.rating || 0)">★</span>
+              </div>
+              <span class="total-reviews">Based on {{ product()?.reviewCount }} reviews</span>
+            </div>
+          </div>
+          <div class="review-placeholder">
+            <p>Customer reviews will be displayed here. This is a demo implementation.</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Related Products -->
+    <!-- <div class="related-products" *ngIf="relatedProducts().length > 0">
+      <h2>Related Products</h2>
+      <div class="products-grid">
+        <app-product-card 
+          *ngFor="let relatedProduct of relatedProducts()"
+          [product]="relatedProduct"
+          (addToCart)="onRelatedProductAddToCart($event)"
+          (productClick)="onViewRelatedProduct($event)">
+        </app-product-card>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<!-- Product Request Modal -->
+<div class="modal-overlay" [class.active]="showModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2>Request Product</h2>
+      <button class="close-btn" (click)="showModal = false">&times;</button>
+    </div>
+    
+    <!-- product-request-form.component.html -->
+    <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" formControlName="name" placeholder="Your full name">
+        <div class="error-message" *ngIf="(requestForm.get('name')?.touched || isSubmitted) && requestForm.get('name')?.errors?.['required']">
+          Full name is required
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" formControlName="email" placeholder="Your email address">
+        <div class="error-message" *ngIf="(requestForm.get('email')?.touched || isSubmitted) && requestForm.get('email')?.errors?.['required']">
+          Email is required
+        </div>
+        <div class="error-message" *ngIf="(requestForm.get('email')?.touched || isSubmitted) && requestForm.get('email')?.errors?.['email']">
+          Please enter a valid email address
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" formControlName="phone" placeholder="Your phone number">
+        <!-- No validation messages since phone is optional -->
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Product needed</label>
+        <textarea id="message" formControlName="message" rows="4" 
+                  placeholder="Product name and any special requirements"></textarea>
+        <div class="error-message" *ngIf="(requestForm.get('message')?.touched || isSubmitted) && requestForm.get('message')?.errors?.['required']">
+          Product details are required
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="requestForm.invalid">
+          Submit Request
+        </button>
+      </div>
+    </form>
+    
+    <ng-template #successTemplate>
+      <div class="success-message">
+        Your request has been submitted successfully!
+      </div>
+    </ng-template>
+ <ng-template #successTemplate>
+  <div class="success-message">
+    Your request has been submitted successfully!
+  </div>
+ </ng-template>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="!product()" class="loading-state">
+  <div class="loading-spinner"></div>
+  <p>Loading product details...</p>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error()" class="error-state">
+  <h2>Product Not Found</h2>
+  <p>{{ error() }}</p>
+  <a routerLink="/shop" class="btn btn-primary">Back to Shop</a>
+</div>

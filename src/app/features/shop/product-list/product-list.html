@@ -1,0 +1,131 @@
+<div class="product-list-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Shop Our Products</h1>
+      <p>Discover our comprehensive range of networking, security, and technology solutions</p>
+    </div>
+
+    <!-- Filters and Sort -->
+    @if(isFilter) {
+    <div class="filters-section" #filterPanel>
+      <div class="filters-header">
+        <h3>Filter Products</h3>
+        <button class="clear-filters-btn" (click)="clearFilters()">
+          Clear All Filters
+        </button>
+      </div>
+
+      <div class="filters-grid">
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4>Categories</h4>
+          <div class="filter-options">
+            <label *ngFor="let category of productService.categories" class="filter-checkbox">
+              <input type="checkbox" [value]="category.id" [checked]="isFilterActive('categories', category.id)"
+                (change)="onCategoryChange(category.id, $event)" />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">{{ category.name }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="range" min="0" max="2000" [value]="productService.filter().priceRange.max"
+              (input)="onPriceRangeChange($event)" class="price-slider" />
+            <div class="price-display">
+              $0 - ${{ productService.filter().priceRange.max }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Stock Filter -->
+        <div class="filter-group">
+          <label class="filter-checkbox">
+            <input type="checkbox" [checked]="productService.filter().inStockOnly"
+              (change)="onStockFilterChange($event)" />
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-text">In Stock Only</span>
+          </label>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <h4>Minimum Rating</h4>
+          <div class="rating-filter">
+            <button *ngFor="let rating of [1,2,3,4,5]" class="rating-btn"
+              [class.active]="productService.filter().rating === rating" (click)="onRatingFilterChange(rating)">
+              <span class="stars">
+                <span *ngFor="let star of [1,2,3,4,5]; let i = index" class="star" [class.filled]="i < rating">★</span>
+              </span>
+              & up
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+
+    <!-- Sort and Results Info -->
+    <div class="results-header">
+      <div class="results-info">
+        <span>{{ productService.sortedProducts().length }} products found</span>
+      </div>
+
+      <div class="sort-controls">
+        <button class="filterbutton"(click)="onFilterClick()">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6H20M7 12H17M10 18H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg> </button>
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select" class="sort-select"
+          [value]="productService.sort().field + '-' + productService.sort().direction" (change)="onSortChange($event)">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="price-asc">Price (Low to High)</option>
+          <option value="price-desc">Price (High to Low)</option>
+          <option value="rating-desc">Rating (High to Low)</option>
+          <option value="newest-desc">Newest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Loading products...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="productService.error()" class="error-state">
+      <p>{{ productService.error() }}</p>
+      <button class="btn btn-primary" (click)="retryLoad()">Try Again</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div *ngIf="!productService.loading() && !productService.error()" class="products-grid">
+      <app-product-card *ngFor="let product of productService.sortedProducts(); trackBy: trackByProductId"
+        [product]="product" (productClick)="onProductClick($event)" (addToCart)="onAddToCart($event)"
+        (quickView)="onQuickView($event)"></app-product-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!productService.loading() && !productService.error() && productService.sortedProducts().length === 0"
+      class="empty-state">
+      <div class="empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+          <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h3>No products found</h3>
+      <p>Try adjusting your filters or search criteria</p>
+      <button class="btn btn-primary" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+</div>
