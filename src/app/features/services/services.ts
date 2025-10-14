@@ -17,7 +17,7 @@ export class Services implements OnInit{
 
   async ngOnInit(){
     this.isLoading = true;
-   this.data = await this.dataService.getServices();
+   this.data = await this.dataService.getData('newServices', this.dataService.services);
     this.organizeData()    
   }
 
@@ -37,10 +37,6 @@ export class Services implements OnInit{
     });
     this.isLoading = false
   }
-  getSanitizedSvg(htm: string): SafeHtml {
-    // Clean up the SVG string if needed (remove extra whitespace/newlines)
-    const cleanedIcon = htm?.replace(/\s+/g, ' ').trim();
-    return this.sanitizer.bypassSecurityTrustHtml(cleanedIcon);
-  }
+
 
 }

@@ -22,9 +22,8 @@
           <h4>Categories</h4>
           <div class="filter-options">
             <label *ngFor="let category of productService.categories" class="filter-checkbox">
-              <input type="checkbox" [value]="category.id" [checked]="isFilterActive('categories', category.id)"
-                (change)="onCategoryChange(category.id, $event)" />
-              <span class="checkbox-custom"></span>
+              <input type="checkbox" [value]="category.name" [checked]="productService.filter().categories?.includes(category.name)"
+                (change)="onCategoryChange(category.name, $event)" />
               <span class="checkbox-text">{{ category.name }}</span>
             </label>
           </div>
@@ -34,10 +33,10 @@
         <div class="filter-group">
           <h4>Price Range</h4>
           <div class="price-range">
-            <input type="range" min="0" max="2000" [value]="productService.filter().priceRange.max"
+            <input type="range" min="0" max="2000" [value]="productService.filter().priceRange?.max || 2000"
               (input)="onPriceRangeChange($event)" class="price-slider" />
             <div class="price-display">
-              $0 - ${{ productService.filter().priceRange.max }}
+              $0 - ${{ productService.filter().priceRange?.max || 2000 }}
             </div>
           </div>
         </div>
@@ -77,10 +76,12 @@
       </div>
 
       <div class="sort-controls">
-        <button class="filterbutton"(click)="onFilterClick()">
+        <!-- <button class="filterbutton"
+        (click)="onFilterClick()"
+        >
            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M4 6H20M7 12H17M10 18H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg> </button>
+          </svg> </button> -->
         <label for="sort-select">Sort by:</label>
         <select id="sort-select" class="sort-select"
           [value]="productService.sort().field + '-' + productService.sort().direction" (change)="onSortChange($event)">
@@ -96,25 +97,31 @@
 
     <!-- Loading State -->
     <div *ngIf="isLoading" class="loading-state">
-      <div class="loading-spinner"></div>
-      <p>Loading products...</p>
+      <div class="spinner-container">
+        <div class="spinner">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        </div>
     </div>
 
     <!-- Error State -->
-    <div *ngIf="productService.error()" class="error-state">
-      <p>{{ productService.error() }}</p>
+    <div *ngIf="error()" class="error-state">
+      <p>{{ error() }}</p>
       <button class="btn btn-primary" (click)="retryLoad()">Try Again</button>
     </div>
 
     <!-- Products Grid -->
-    <div *ngIf="!productService.loading() && !productService.error()" class="products-grid">
+    <div *ngIf="!isLoading && !error()" class="products-grid">
       <app-product-card *ngFor="let product of productService.sortedProducts(); trackBy: trackByProductId"
         [product]="product" (productClick)="onProductClick($event)" (addToCart)="onAddToCart($event)"
         (quickView)="onQuickView($event)"></app-product-card>
     </div>
 
     <!-- Empty State -->
-    <div *ngIf="!productService.loading() && !productService.error() && productService.sortedProducts().length === 0"
+    <div *ngIf="!isLoading && !error() && productService.sortedProducts().length === 0"
       class="empty-state">
       <div class="empty-icon">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

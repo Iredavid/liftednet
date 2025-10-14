@@ -16,7 +16,7 @@ export class Home implements OnInit {
   isLoading = false;
   dataService = inject(DataService)
   loadedComponents = 0;
-  totalComponents = 3;
+  totalComponents = 4;
   ngOnInit() {
     this.isLoading = true;
     

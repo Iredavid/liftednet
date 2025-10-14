@@ -1,7 +1,6 @@
 // app.routes.ts
 import { Routes } from "@angular/router";
 import { User } from "./user/user";
-import { Admin } from "./features/admin/admin/admin";
 
 export const routes: Routes = [
   {
@@ -38,7 +37,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    component: Admin,
+    loadComponent: () => import('./features/admin/admin/admin').then(m => m.Admin),
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { 

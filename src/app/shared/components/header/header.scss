@@ -4,8 +4,8 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 1);
+  // backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--gray-200);
   transition: all var(--transition-fast);
   will-change: background-color, backdrop-filter, box-shadow;
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-md) 0;
+  // padding: var(--spacing-md) 0;
   min-height: 70px;
 }
 

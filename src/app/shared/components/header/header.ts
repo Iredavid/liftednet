@@ -24,6 +24,8 @@ export class Header {
   constructor(public responsiveService: ResponsiveService) {}
 
   isScrolled(): boolean {
+    console.log(window.scrollY > 10);
+    
     return window.scrollY > 10;
   }
 

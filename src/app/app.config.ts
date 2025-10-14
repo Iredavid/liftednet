@@ -3,7 +3,7 @@ import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 import { provideStorage, getStorage } from '@angular/fire/storage';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
-import { routes } from './app.routes';
+import { routes } from './app.routes'; // Assuming routes are used here
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5Hnt3xO8kBPttUxvosWVGfUZaK4Qn0wE",

@@ -48,7 +48,6 @@ export class ProductManagement implements OnInit {
 
   constructor() {
     effect(() => {
-      console.log( this.filteredProducts());
     })
     this.productForm = this.fb.group({
       name: ['', [Validators.required]],
@@ -69,7 +68,6 @@ export class ProductManagement implements OnInit {
   }
   async ngOnInit(){
     await this.productService.getProducts();
-    console.log(this.productService.products());
     
   }
   // Custom validator to ensure FormArray has minimum length
@@ -133,7 +131,6 @@ export class ProductManagement implements OnInit {
       name: ['', Validators.required],
       value: ['', Validators.required]
     }));
-    console.log(this.productForm.valid);
 
   }
 
@@ -308,7 +305,6 @@ export class ProductManagement implements OnInit {
     if (this.productForm.valid) {
       this._isSaving.set(true);
       const productData = this.productForm.value;
-      console.log(productData);
       await this.productService.addProducts(productData);
       this._isSaving.set(false);
       this.productForm.reset();

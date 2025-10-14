@@ -27,7 +27,7 @@
 
       <select [ngModel]="selectedCategory()" (ngModelChange)="updateCategoryFilter($event)">
         <option value="all">All Categories</option>
-        <option *ngFor="let category of this.productService.categories" [value]="category.id">{{ category.name }}
+        <option *ngFor="let category of this.productService.categories" [value]="category.name">{{ category.name }}
         </option>
       </select>
 

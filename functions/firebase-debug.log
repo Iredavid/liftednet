@@ -1,0 +1,278 @@
+[debug] [2025-09-11T23:49:05.122Z] ----------------------------------------------------------------------
+[debug] [2025-09-11T23:49:05.125Z] Command:       /home/user/.nvm/versions/node/v22.17.1/bin/node /home/user/.nvm/versions/node/v22.17.1/bin/firebase emulators:start
+[debug] [2025-09-11T23:49:05.126Z] CLI Version:   14.16.0
+[debug] [2025-09-11T23:49:05.126Z] Platform:      linux
+[debug] [2025-09-11T23:49:05.126Z] Node Version:  v22.17.1
+[debug] [2025-09-11T23:49:05.127Z] Time:          Thu Sep 11 2025 23:49:05 GMT+0000 (Coordinated Universal Time)
+[debug] [2025-09-11T23:49:05.127Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-11T23:49:05.649Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:05.649Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:05.653Z] >>> [apiv2][query] GET https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 [none]
+[debug] [2025-09-11T23:49:06.653Z] <<< [apiv2][status] GET https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 200
+[debug] [2025-09-11T23:49:06.653Z] <<< [apiv2][body] GET https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 {"workspaceId":"liftednetcom-29973166","name":"liftednetcom","workspaceRedirectUrl":"firebase-liftednetcom-1753182591174.cluster-oayqgyglpfgseqclbygurw4xd4.cloudworkstations.dev","status":"WORKSPACE_STATUS_RUNNING","lastAccessDatetime":"2025-09-11T20:57:22.921579Z","failureReason":"Timed out provisioning your VM because your config is degraded with message: Workstations using this configuration cannot connect to the control plane. Ensure that you have correctly configured the firewall rules for your network.You need to allow egress for TCP traffic to the IP address 10.0.0.122 on ports 980 and 443","workspaceTemplate":"WORKSPACE_TEMPLATE_BLANK_WEB","owner":"thegilleslimited@gmail.com","serviceAccountEmail":"msp-6261980640627821125@monospace-per-ws-sa-10.iam.gserviceaccount.com","gitRepoUrl":"https://github.com/The-Gilles-Limited/liftednetcom-redesign.git","enableNix":true,"ownerEmail":"thegilleslimited@gmail.com","workstationAccessToken":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2Nsb3VkLmdvb2dsZS5jb20vd29ya3N0YXRpb25zIiwiYXVkIjoiZmlyZWJhc2UtbGlmdGVkbmV0Y29tLTE3NTMxODI1OTExNzQuY2x1c3Rlci1vYXlxZ3lnbHBmZ3NlcWNsYnlndXJ3NHhkNC5jbG91ZHdvcmtzdGF0aW9ucy5kZXYiLCJpYXQiOjE3NTc2MzQ1NDYsImV4cCI6MTc1NzcyMDk0Nn0.KIYxFLUzy44hPp37KtYZzkGZMt1q7XmsXHlDOqSWTXuZq9NoJUWEQJXbpEGQaHTFldYmZ0faLJIDx-LVRz_8fO5FX80pddv1PFmj7IDSzJkKJsDE4K1iBQU6YStaPCnDeh7lOUa8xYK84L1iqTzA2Nzb2szMMIfdxbBTt1UzP3kPAYFrKq4-m51v2hb0rxmBptshFKnedcqS3IQhPxirEW9p_IUDFqdxruTNGZML8Bw0SEv6qDHc2nUBcSGvAAi9Q7n4bvR0svwVDipLnnq_cSshPPU1INPpXCOxPyIcwJd0udc0k8ueczAG3G5Mi7Mz18X5imfjvcH3gzRYJ2XP1g"}
+[info] Updating Studio Workspace active project to match Firebase CLI 'liftednet'
+[debug] [2025-09-11T23:49:06.655Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:06.655Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:06.655Z] >>> [apiv2][query] PATCH https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 updateMask=workspace.firebaseProjectId
+[debug] [2025-09-11T23:49:06.656Z] >>> [apiv2][body] PATCH https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 {"firebaseProjectId":"liftednet"}
+[debug] [2025-09-11T23:49:07.115Z] <<< [apiv2][status] PATCH https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 403
+[debug] [2025-09-11T23:49:07.116Z] <<< [apiv2][body] PATCH https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166 {"error":{"code":403,"message":"User is not authorized on this resource","status":"PERMISSION_DENIED"}}
+[debug] [2025-09-11T23:49:07.116Z] Failed to update active Firebase Project for current Studio Workspace: Request to https://monospace-pa.googleapis.com/v1/workspaces/liftednetcom-29973166?updateMask=workspace.firebaseProjectId had HTTP Error: 403, User is not authorized on this resource
+[debug] [2025-09-11T23:49:07.125Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-11T23:49:07.126Z] > authorizing via signed-in user (ireoluwadavid44@gmail.com)
+[info] i  emulators: Starting emulators: functions, extensions {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: functions, extensions"}}
+[debug] [2025-09-11T23:49:07.130Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:07.131Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:07.131Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/liftednet [none]
+[debug] [2025-09-11T23:49:07.814Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/liftednet 200
+[debug] [2025-09-11T23:49:07.815Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/liftednet {"projectNumber":"1034891548415","projectId":"liftednet","lifecycleState":"ACTIVE","name":"liftednet","labels":{"firebase":"enabled"},"createTime":"2020-11-17T10:18:41.907Z"}
+[warn] ⚠  hub: Error when trying to check port 4400 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4400 {"metadata":{"emulator":{"name":"hub"},"message":"Error when trying to check port 4400 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4400"}}
+[warn] ⚠  hub: Port 4400 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"hub"},"message":"Port 4400 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  hub: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"hub"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[warn] ⚠  ui: Error when trying to check port 4000 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4000 {"metadata":{"emulator":{"name":"ui"},"message":"Error when trying to check port 4000 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4000"}}
+[warn] ⚠  ui: Port 4000 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"ui"},"message":"Port 4000 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  ui: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"ui"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[warn] ⚠  logging: Error when trying to check port 4500 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4500 {"metadata":{"emulator":{"name":"logging"},"message":"Error when trying to check port 4500 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:4500"}}
+[warn] ⚠  logging: Port 4500 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"logging"},"message":"Port 4500 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  logging: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"logging"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[debug] [2025-09-11T23:49:07.828Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2025-09-11T23:49:07.833Z] Emulator locator file path: /tmp/hub-liftednet.json
+[debug] [2025-09-11T23:49:07.834Z] [hub] writing locator at /tmp/hub-liftednet.json
+[debug] [2025-09-11T23:49:07.843Z] [Extensions] Started Extensions emulator, this is a noop.
+[warn] ⚠  functions: Error when trying to check port 5001 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:5001 {"metadata":{"emulator":{"name":"functions"},"message":"Error when trying to check port 5001 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:5001"}}
+[warn] ⚠  functions: Port 5001 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"functions"},"message":"Port 5001 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  functions: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"functions"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[warn] ⚠  eventarc: Error when trying to check port 9299 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:9299 {"metadata":{"emulator":{"name":"eventarc"},"message":"Error when trying to check port 9299 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:9299"}}
+[warn] ⚠  eventarc: Port 9299 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"eventarc"},"message":"Port 9299 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  eventarc: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"eventarc"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[warn] ⚠  tasks: Error when trying to check port 9499 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:9499 {"metadata":{"emulator":{"name":"tasks"},"message":"Error when trying to check port 9499 on ::1: Error: listen EADDRNOTAVAIL: address not available ::1:9499"}}
+[warn] ⚠  tasks: Port 9499 is available on 127.0.0.1 but not ::1. This may cause issues with some clients. {"metadata":{"emulator":{"name":"tasks"},"message":"Port 9499 is available on 127.0.0.1 but not ::1. This may cause issues with some clients."}}
+[warn] ⚠  tasks: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json {"metadata":{"emulator":{"name":"tasks"},"message":"If you encounter connectivity issues, consider switching to a different port or explicitly specifying \u001b[33m\"host\": \"<ip address>\"\u001b[39m instead of hostname in firebase.json"}}
+[debug] [2025-09-11T23:49:07.847Z] late-assigned ports for functions and eventarc emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"functions":[{"address":"127.0.0.1","family":"IPv4","port":5001}],"eventarc":[{"address":"127.0.0.1","family":"IPv4","port":9299}],"tasks":[{"address":"127.0.0.1","family":"IPv4","port":9499}]},"metadata":{"message":"late-assigned ports for functions and eventarc emulators"}}
+[warn] ⚠  functions: The following emulators are not running, calls to these services from the Functions emulator will affect production: apphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect {"metadata":{"emulator":{"name":"functions"},"message":"The following emulators are not running, calls to these services from the Functions emulator will affect production: \u001b[1mapphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect\u001b[22m"}}
+[warn] ⚠  functions: Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful! {"metadata":{"emulator":{"name":"functions"},"message":"Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful!"}}
+[debug] [2025-09-11T23:49:15.753Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:15.753Z] Checked if tokens are valid: true, expires at: 1757637087275
+[debug] [2025-09-11T23:49:15.753Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/liftednet/adminSdkConfig [none]
+[debug] [2025-09-11T23:49:16.655Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/liftednet/adminSdkConfig 200
+[debug] [2025-09-11T23:49:16.655Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/liftednet/adminSdkConfig {"projectId":"liftednet","databaseURL":"https://liftednet.firebaseio.com","storageBucket":"liftednet.appspot.com","locationId":"us-central"}
+[info] i  ui: downloading ui-v1.15.0.zip... {"metadata":{"emulator":{"name":"ui"},"message":"downloading ui-v1.15.0.zip..."}}
+[debug] [2025-09-11T23:49:16.690Z] >>> [apiv2][query] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.0.zip 
+[debug] [2025-09-11T23:49:16.893Z] <<< [apiv2][status] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.0.zip 200
+[debug] [2025-09-11T23:49:16.893Z] <<< [apiv2][body] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.0.zip [stream]
+[debug] [2025-09-11T23:49:17.827Z] Data is 3538469
+[debug] [2025-09-11T23:49:17.828Z] [unzip] Entry: client/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:17.828Z] [unzip] Processing entry: client/
+[debug] [2025-09-11T23:49:17.829Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/
+[debug] [2025-09-11T23:49:17.832Z] [unzip] Entry: client/favicon-16x16.png (compressed_size=293 bytes, uncompressed_size=293 bytes)
+[debug] [2025-09-11T23:49:17.832Z] [unzip] Processing entry: client/favicon-16x16.png
+[debug] [2025-09-11T23:49:17.832Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.834Z] [unzip] Writing file: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/favicon-16x16.png
+[debug] [2025-09-11T23:49:17.839Z] [unzip] Entry: client/safari-pinned-tab.svg (compressed_size=1433 bytes, uncompressed_size=2611 bytes)
+[debug] [2025-09-11T23:49:17.839Z] [unzip] Processing entry: client/safari-pinned-tab.svg
+[debug] [2025-09-11T23:49:17.839Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.841Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/safari-pinned-tab.svg
+[debug] [2025-09-11T23:49:17.852Z] [unzip] Entry: client/favicon.ico (compressed_size=2933 bytes, uncompressed_size=13294 bytes)
+[debug] [2025-09-11T23:49:17.852Z] [unzip] Processing entry: client/favicon.ico
+[debug] [2025-09-11T23:49:17.852Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.853Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/favicon.ico
+[debug] [2025-09-11T23:49:17.857Z] [unzip] Entry: client/index.html (compressed_size=1364 bytes, uncompressed_size=3071 bytes)
+[debug] [2025-09-11T23:49:17.857Z] [unzip] Processing entry: client/index.html
+[debug] [2025-09-11T23:49:17.857Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.859Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/index.html
+[debug] [2025-09-11T23:49:17.863Z] [unzip] Entry: client/android-chrome-192x192.png (compressed_size=2684 bytes, uncompressed_size=2684 bytes)
+[debug] [2025-09-11T23:49:17.863Z] [unzip] Processing entry: client/android-chrome-192x192.png
+[debug] [2025-09-11T23:49:17.863Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.866Z] [unzip] Writing file: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/android-chrome-192x192.png
+[debug] [2025-09-11T23:49:17.866Z] [unzip] Entry: client/apple-touch-icon.png (compressed_size=2123 bytes, uncompressed_size=2152 bytes)
+[debug] [2025-09-11T23:49:17.867Z] [unzip] Processing entry: client/apple-touch-icon.png
+[debug] [2025-09-11T23:49:17.867Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.867Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/apple-touch-icon.png
+[debug] [2025-09-11T23:49:17.872Z] [unzip] Entry: client/android-chrome-512x512.png (compressed_size=5369 bytes, uncompressed_size=5411 bytes)
+[debug] [2025-09-11T23:49:17.873Z] [unzip] Processing entry: client/android-chrome-512x512.png
+[debug] [2025-09-11T23:49:17.873Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.874Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/android-chrome-512x512.png
+[debug] [2025-09-11T23:49:17.876Z] [unzip] Entry: client/manifest.json (compressed_size=245 bytes, uncompressed_size=551 bytes)
+[debug] [2025-09-11T23:49:17.876Z] [unzip] Processing entry: client/manifest.json
+[debug] [2025-09-11T23:49:17.877Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.877Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/manifest.json
+[debug] [2025-09-11T23:49:17.887Z] [unzip] Entry: client/robots.txt (compressed_size=26 bytes, uncompressed_size=26 bytes)
+[debug] [2025-09-11T23:49:17.888Z] [unzip] Processing entry: client/robots.txt
+[debug] [2025-09-11T23:49:17.888Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.889Z] [unzip] Writing file: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/robots.txt
+[debug] [2025-09-11T23:49:17.893Z] [unzip] Entry: client/mstile-150x150.png (compressed_size=2034 bytes, uncompressed_size=2034 bytes)
+[debug] [2025-09-11T23:49:17.894Z] [unzip] Processing entry: client/mstile-150x150.png
+[debug] [2025-09-11T23:49:17.894Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:17.894Z] [unzip] Writing file: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/mstile-150x150.png
+[debug] [2025-09-11T23:49:17.895Z] [unzip] Entry: client/assets/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:17.895Z] [unzip] Processing entry: client/assets/
+[debug] [2025-09-11T23:49:17.896Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/
+[debug] [2025-09-11T23:49:17.896Z] [unzip] Entry: client/assets/index-BX-A56oj.js (compressed_size=582089 bytes, uncompressed_size=2092775 bytes)
+[debug] [2025-09-11T23:49:17.896Z] [unzip] Processing entry: client/assets/index-BX-A56oj.js
+[debug] [2025-09-11T23:49:17.896Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets
+[debug] [2025-09-11T23:49:17.899Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/index-BX-A56oj.js
+[debug] [2025-09-11T23:49:17.938Z] [unzip] Entry: client/assets/index-CjB9C900.css (compressed_size=35979 bytes, uncompressed_size=298654 bytes)
+[debug] [2025-09-11T23:49:17.938Z] [unzip] Processing entry: client/assets/index-CjB9C900.css
+[debug] [2025-09-11T23:49:17.939Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets
+[debug] [2025-09-11T23:49:17.939Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/index-CjB9C900.css
+[debug] [2025-09-11T23:49:17.948Z] [unzip] Entry: client/assets/index-BX-A56oj.js.map (compressed_size=2362482 bytes, uncompressed_size=10036679 bytes)
+[debug] [2025-09-11T23:49:17.948Z] [unzip] Processing entry: client/assets/index-BX-A56oj.js.map
+[debug] [2025-09-11T23:49:17.948Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets
+[debug] [2025-09-11T23:49:17.949Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/index-BX-A56oj.js.map
+[debug] [2025-09-11T23:49:18.085Z] [unzip] Entry: client/assets/extensions/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:18.085Z] [unzip] Processing entry: client/assets/extensions/
+[debug] [2025-09-11T23:49:18.085Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/extensions/
+[debug] [2025-09-11T23:49:18.086Z] [unzip] Entry: client/assets/extensions/default-extension.png (compressed_size=1646 bytes, uncompressed_size=1657 bytes)
+[debug] [2025-09-11T23:49:18.086Z] [unzip] Processing entry: client/assets/extensions/default-extension.png
+[debug] [2025-09-11T23:49:18.086Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/extensions
+[debug] [2025-09-11T23:49:18.087Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/extensions/default-extension.png
+[debug] [2025-09-11T23:49:18.089Z] [unzip] Entry: client/assets/img/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:18.089Z] [unzip] Processing entry: client/assets/img/
+[debug] [2025-09-11T23:49:18.089Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/img/
+[debug] [2025-09-11T23:49:18.090Z] [unzip] Entry: client/assets/img/database.png (compressed_size=29449 bytes, uncompressed_size=29988 bytes)
+[debug] [2025-09-11T23:49:18.090Z] [unzip] Processing entry: client/assets/img/database.png
+[debug] [2025-09-11T23:49:18.090Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/img
+[debug] [2025-09-11T23:49:18.090Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/img/database.png
+[debug] [2025-09-11T23:49:18.092Z] [unzip] Entry: client/assets/provider-icons/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:18.093Z] [unzip] Processing entry: client/assets/provider-icons/
+[debug] [2025-09-11T23:49:18.093Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/
+[debug] [2025-09-11T23:49:18.093Z] [unzip] Entry: client/assets/provider-icons/auth_service_saml.svg (compressed_size=575 bytes, uncompressed_size=1226 bytes)
+[debug] [2025-09-11T23:49:18.093Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_saml.svg
+[debug] [2025-09-11T23:49:18.093Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.093Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_saml.svg
+[debug] [2025-09-11T23:49:18.095Z] [unzip] Entry: client/assets/provider-icons/auth_service_phone.svg (compressed_size=261 bytes, uncompressed_size=414 bytes)
+[debug] [2025-09-11T23:49:18.095Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_phone.svg
+[debug] [2025-09-11T23:49:18.096Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.096Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_phone.svg
+[debug] [2025-09-11T23:49:18.098Z] [unzip] Entry: client/assets/provider-icons/auth_service_facebook.svg (compressed_size=289 bytes, uncompressed_size=457 bytes)
+[debug] [2025-09-11T23:49:18.098Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_facebook.svg
+[debug] [2025-09-11T23:49:18.098Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.098Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_facebook.svg
+[debug] [2025-09-11T23:49:18.100Z] [unzip] Entry: client/assets/provider-icons/auth_service_game_center.svg (compressed_size=991 bytes, uncompressed_size=3921 bytes)
+[debug] [2025-09-11T23:49:18.100Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_game_center.svg
+[debug] [2025-09-11T23:49:18.100Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.101Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_game_center.svg
+[debug] [2025-09-11T23:49:18.102Z] [unzip] Entry: client/assets/provider-icons/auth_service_apple.svg (compressed_size=230 bytes, uncompressed_size=334 bytes)
+[debug] [2025-09-11T23:49:18.102Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_apple.svg
+[debug] [2025-09-11T23:49:18.102Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.103Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_apple.svg
+[debug] [2025-09-11T23:49:18.104Z] [unzip] Entry: client/assets/provider-icons/auth_service_github.svg (compressed_size=466 bytes, uncompressed_size=838 bytes)
+[debug] [2025-09-11T23:49:18.105Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_github.svg
+[debug] [2025-09-11T23:49:18.105Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.105Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_github.svg
+[debug] [2025-09-11T23:49:18.107Z] [unzip] Entry: client/assets/provider-icons/auth_service_mslive.svg (compressed_size=203 bytes, uncompressed_size=378 bytes)
+[debug] [2025-09-11T23:49:18.107Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_mslive.svg
+[debug] [2025-09-11T23:49:18.107Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.107Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_mslive.svg
+[debug] [2025-09-11T23:49:18.109Z] [unzip] Entry: client/assets/provider-icons/auth_service_yahoo.svg (compressed_size=577 bytes, uncompressed_size=1182 bytes)
+[debug] [2025-09-11T23:49:18.109Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_yahoo.svg
+[debug] [2025-09-11T23:49:18.109Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.109Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_yahoo.svg
+[debug] [2025-09-11T23:49:18.111Z] [unzip] Entry: client/assets/provider-icons/auth_service_twitter.svg (compressed_size=444 bytes, uncompressed_size=751 bytes)
+[debug] [2025-09-11T23:49:18.111Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_twitter.svg
+[debug] [2025-09-11T23:49:18.111Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.112Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_twitter.svg
+[debug] [2025-09-11T23:49:18.113Z] [unzip] Entry: client/assets/provider-icons/auth_service_play_games.svg (compressed_size=565 bytes, uncompressed_size=1173 bytes)
+[debug] [2025-09-11T23:49:18.114Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_play_games.svg
+[debug] [2025-09-11T23:49:18.114Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.114Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_play_games.svg
+[debug] [2025-09-11T23:49:18.117Z] [unzip] Entry: client/assets/provider-icons/auth_service_email.svg (compressed_size=228 bytes, uncompressed_size=326 bytes)
+[debug] [2025-09-11T23:49:18.117Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_email.svg
+[debug] [2025-09-11T23:49:18.117Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.118Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_email.svg
+[debug] [2025-09-11T23:49:18.120Z] [unzip] Entry: client/assets/provider-icons/auth_service_google.svg (compressed_size=409 bytes, uncompressed_size=720 bytes)
+[debug] [2025-09-11T23:49:18.120Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_google.svg
+[debug] [2025-09-11T23:49:18.120Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.121Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_google.svg
+[debug] [2025-09-11T23:49:18.125Z] [unzip] Entry: client/assets/provider-icons/auth_service_oidc.svg (compressed_size=414 bytes, uncompressed_size=858 bytes)
+[debug] [2025-09-11T23:49:18.126Z] [unzip] Processing entry: client/assets/provider-icons/auth_service_oidc.svg
+[debug] [2025-09-11T23:49:18.126Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons
+[debug] [2025-09-11T23:49:18.126Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/assets/provider-icons/auth_service_oidc.svg
+[debug] [2025-09-11T23:49:18.128Z] [unzip] Entry: client/browserconfig.xml (compressed_size=491 bytes, uncompressed_size=822 bytes)
+[debug] [2025-09-11T23:49:18.128Z] [unzip] Processing entry: client/browserconfig.xml
+[debug] [2025-09-11T23:49:18.128Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:18.128Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/browserconfig.xml
+[debug] [2025-09-11T23:49:18.130Z] [unzip] Entry: client/favicon-32x32.png (compressed_size=475 bytes, uncompressed_size=475 bytes)
+[debug] [2025-09-11T23:49:18.130Z] [unzip] Processing entry: client/favicon-32x32.png
+[debug] [2025-09-11T23:49:18.130Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/client
+[debug] [2025-09-11T23:49:18.130Z] [unzip] Writing file: /home/user/.cache/firebase/emulators/ui-v1.15.0/client/favicon-32x32.png
+[debug] [2025-09-11T23:49:18.131Z] [unzip] Entry: server/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
+[debug] [2025-09-11T23:49:18.131Z] [unzip] Processing entry: server/
+[debug] [2025-09-11T23:49:18.131Z] [unzip] mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/server/
+[debug] [2025-09-11T23:49:18.132Z] [unzip] Entry: server/server.mjs.map (compressed_size=217845 bytes, uncompressed_size=944978 bytes)
+[debug] [2025-09-11T23:49:18.132Z] [unzip] Processing entry: server/server.mjs.map
+[debug] [2025-09-11T23:49:18.132Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/server
+[debug] [2025-09-11T23:49:18.132Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/server/server.mjs.map
+[debug] [2025-09-11T23:49:18.151Z] [unzip] Entry: server/server.mjs (compressed_size=276407 bytes, uncompressed_size=933701 bytes)
+[debug] [2025-09-11T23:49:18.151Z] [unzip] Processing entry: server/server.mjs
+[debug] [2025-09-11T23:49:18.151Z] [unzip] else mkdir: /home/user/.cache/firebase/emulators/ui-v1.15.0/server
+[debug] [2025-09-11T23:49:18.152Z] [unzip] deflating: /home/user/.cache/firebase/emulators/ui-v1.15.0/server/server.mjs
+[debug] [2025-09-11T23:49:18.173Z] [Extensions] Connecting Extensions emulator, this is a noop.
+[info] i  functions: Watching "/home/user/liftednetcom-redesign/liftednetcom-redesign/functions" for Cloud Functions... {"metadata":{"emulator":{"name":"functions"},"message":"Watching \"/home/user/liftednetcom-redesign/liftednetcom-redesign/functions\" for Cloud Functions..."}}
+[debug] [2025-09-11T23:49:18.194Z] Validating nodejs source
+[debug] [2025-09-11T23:49:19.724Z] > [functions] package.json contents: {
+  "name": "functions",
+  "scripts": {
+    "lint": "eslint --ext .js,.ts .",
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^5.12.0",
+    "@typescript-eslint/parser": "^5.12.0",
+    "eslint": "^8.9.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-plugin-import": "^2.25.4",
+    "firebase-functions-test": "^3.1.0",
+    "typescript": "^5.7.3"
+  },
+  "private": true
+}
+[debug] [2025-09-11T23:49:19.724Z] Building nodejs source
+[debug] [2025-09-11T23:49:19.725Z] Failed to find version of module node: reached end of search path /home/user/liftednetcom-redesign/liftednetcom-redesign/functions/node_modules
+[info] ✔  functions: Using node@22 from host. 
+[debug] [2025-09-11T23:49:19.742Z] Could not find functions.yaml. Must use http discovery
+[debug] [2025-09-11T23:49:19.753Z] Found firebase-functions binary at '/home/user/liftednetcom-redesign/liftednetcom-redesign/functions/node_modules/.bin/firebase-functions'
+[info] Serving at port 8397
+
+[debug] [2025-09-11T23:49:21.576Z] Functions emulator received unknown request at path /
+[debug] [2025-09-11T23:49:23.838Z] Eventarc emulator received unknown request at path / {"metadata":{"emulator":{"name":"eventarc"},"message":"Eventarc emulator received unknown request at path /"}}
+[debug] [2025-09-11T23:49:24.018Z] Got response from /__/functions.yaml {"endpoints":{"bulkSync":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"bulkSync"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+[warn] ⚠  functions: Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful! {"metadata":{"emulator":{"name":"functions"},"message":"Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful!"}}
+[info] ✔  functions: Loaded functions definitions from source: bulkSync. {"metadata":{"emulator":{"name":"functions"},"message":"Loaded functions definitions from source: bulkSync."}}
+[info] ✔  functions[us-central1-bulkSync]: http function initialized (http://127.0.0.1:5001/liftednet/us-central1/bulkSync). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/liftednet/us-central1/bulkSync)."}}
+[debug] [2025-09-11T23:49:28.113Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: connect ECONNREFUSED 127.0.0.1:40001. If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+│ i  View Emulator UI at http://127.0.0.1:4000/               │
+└─────────────────────────────────────────────────────────────┘
+
+┌────────────┬────────────────┬──────────────────────────────────┐
+│ Emulator   │ Host:Port      │ View in Emulator UI              │
+├────────────┼────────────────┼──────────────────────────────────┤
+│ Functions  │ 127.0.0.1:5001 │ http://127.0.0.1:4000/functions  │
+├────────────┼────────────────┼──────────────────────────────────┤
+│ Extensions │ 127.0.0.1:5001 │ http://127.0.0.1:4000/extensions │
+└────────────┴────────────────┴──────────────────────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+┌─────────────────────────┬───────────────┬─────────────────────┐
+│ Extension Instance Name │ Extension Ref │ View in Emulator UI │
+└─────────────────────────┴───────────────┴─────────────────────┘
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 

@@ -10,7 +10,7 @@
     <div class="services-grid">
        @for(service of this.dataService.serviceGrid; track service){
       <div class="service-card" (click)="selectService(0)">
-        <div class="service-icon" [innerHtml]="getSanitizedSvg(service.img)">
+        <div class="service-icon" [innerHtml]="this.dataService.getSanitizedSvg(service.img)">
         </div>
         <h3>{{service.name}}</h3>
         <p>{{service.desc}}</p>
@@ -28,7 +28,7 @@
     <div class="services-cta">
       <h3>{{this.servData?.cta?.title}}</h3>
       <p>{{this.servData?.cta?.subtitle}}</p>
-      <a routerLink="/contact" class="btn btn-primary btn-lg">{{this.servData?.cta?.route.text}}</a>
+      <a routerLink="/contact" class="btn btn-secondary btn-lg">{{this.servData?.cta?.route.text}}</a>
     </div>
   }
   </div>

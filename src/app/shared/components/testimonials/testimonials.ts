@@ -12,16 +12,16 @@ export class Testimonials implements OnInit, OnDestroy {
   currentTestimonial = signal(0);
   private autoplayInterval?: number;
   dataService = inject(DataService)
-  isLoading: boolean = false;
   data : any[] = [];
   testData: any={};
+  isLoading:boolean=false
   @Output() dataLoaded = new EventEmitter<void>();
 
  
   async ngOnInit() {
     try {
       this.isLoading = true
-       this.data = await this.dataService.getTestimonials();
+       this.data = await this.dataService.getData('newTestimonials',this.dataService.testimonials);
        this.organizeData();
        this.startAutoplay();
        this.dataLoaded.emit();
@@ -42,7 +42,6 @@ export class Testimonials implements OnInit, OnDestroy {
           break;
         case 'testimonialCarousel':
           this.testData.testCarou = section;
-          console.log(this.testData.testCarou.testimonialTrack);
           break;
 
 

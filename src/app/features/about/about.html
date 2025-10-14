@@ -44,14 +44,14 @@
             <div class="mission-points">
               @for ( point of aboutData?.mission?.missionPoints; track point) {
               <div class="point-item">
-                <div [innerHtml]="getSanitizedSvg(point.svg)"></div>
+                <div [innerHtml]="this.dataService.getSanitizedSvg(point.svg)"></div>
                 <span>{{point.point}}</span>
               </div>
               }
             </div>
           </div>
           <div class="image-content">
-            <img [ngSrc]="aboutData.mission.missionImg" width="800" height="600" alt="">
+            <img [ngSrc]="aboutData.mission.missionImg" width="800" height="600" alt="" priority>
           </div>
         </div>
       </div>
@@ -70,7 +70,8 @@
         @for ( member of aboutData.team.teamMembers; track member) {
         <div class="team-member">
           <div class="member-image">
-            <div class="avatar-placeholder" [innerHtml]="getSanitizedSvg(member.memberSvg)">
+            <div class="avatar-placeholder">
+              <img [ngSrc]="member.memberSvg" fill alt="">
             </div>
           </div>
           <div class="member-info">
@@ -95,7 +96,7 @@
       <div class="values-grid">
         @for ( value of aboutData.values.valueItem; track value) {
         <div class="value-item">
-          <div class="value-icon" [innerHtml]="getSanitizedSvg(value.icon)">
+          <div class="value-icon" [innerHtml]="this.dataService.getSanitizedSvg(value.icon)">
           </div>
           <h3>{{value.name}}</h3>
           <p>{{value.desc}}</p>
@@ -114,7 +115,7 @@
         <p>{{aboutData.cta.subtitle}}</p>
         <div class="cta-buttons">
           @for ( button of aboutData.cta.options; track button) {
-          <a routerLink="button.route" class="btn btn-primary">{{button.name}}</a>
+          <a routerLink="{{button.route}}" class="btn btn-primary">{{button.name}}</a>
           }
         </div>
       </div>

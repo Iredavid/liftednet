@@ -279,7 +279,6 @@ export class OrderManagement implements OnInit {
 
   editOrder(order: Order) {
     // In a real application, this would navigate to an order edit form
-    console.log('Edit Order:', order.id);
     alert(`Editing order ${order.id}. (Not implemented in this demo)`);
   }
 

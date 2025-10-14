@@ -104,13 +104,13 @@
               </div>
             </div>
 
-            <div class="form-group checkbox-group">
+            <!-- <div class="form-group checkbox-group">
               <label class="checkbox-label">
                 <input type="checkbox" formControlName="newsletter">
                 <span class="checkmark"></span>
                 Subscribe to our newsletter for IT tips and updates
               </label>
-            </div>
+            </div> -->
 
             <button type="submit" class="btn btn-primary submit-btn" [disabled]="contactForm.invalid || isSubmitting()"
               [class.loading]="isSubmitting()">
@@ -156,27 +156,26 @@
             <div class="contact-details">
               @for (contact of this.contactData?.contctInfo?.contactDetails; track contact) {
               <div class="contact-item">
-                <div class="contact-icon" [innerHTML]=" getSanitizedSvg(contact.icon)">
-                  <!-- <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                  </svg> -->
+                <div class="contact-icon" [innerHTML]=" this.dataService.getSanitizedSvg(contact.icon)">
                 </div>
                 <div class="contact-content">
                   <h4>{{contact.name}}</h4>
-                  <p><a href="tel:{{contact.content}}">{{contact.content}}</a></p>
+                  <p><a href="{{contact.link}}">{{contact.content}}</a></p>
                   <span>{{contact.activeHours}}</span>
                 </div>
               </div>
             }
             <div class="contact-item">
-              <div class="contact-icon" [innerHTML]=" getSanitizedSvg(this.contactData?.contctInfo?.office.icon)">
+              <div class="contact-icon" [innerHTML]=" this.dataService.getSanitizedSvg(this.contactData?.contctInfo?.office.icon)">
                
               </div>
               <div class="contact-content">
                 <h4>{{this.contactData?.contctInfo?.office.name}}</h4>
-                <div  [innerHTML]=" getSanitizedSvg(this.contactData?.contctInfo?.office.content)"></div>
-                <p><a href=contact.activeHours>{{this.contactData?.contctInfo?.office.activeHours}}</a></p>
+                <a href="https://maps.google.com/?q={{this.contactData?.contctInfo?.office.content | stripHtml}}" target="_blank">
+                  <div  [innerHTML]=" this.dataService.getSanitizedSvg(this.contactData?.contctInfo?.office.content)">
+                  </div>
+                </a>
+                <p>{{this.contactData?.contctInfo?.office.activeHours}}</p>
               </div>
             </div>
              </div>
@@ -208,7 +207,7 @@
               @for (link of this.contactData?.quickLinks?.qlist; track link) {
               
               <a routerLink={{link.routeLink}} class="quick-link">
-                <div [innerHTML]="getSanitizedSvg(link.icon)">
+                <div [innerHTML]="this.dataService.getSanitizedSvg(link.icon)">
                 </div>
                 <div>{{link.content}}</div>
               </a>

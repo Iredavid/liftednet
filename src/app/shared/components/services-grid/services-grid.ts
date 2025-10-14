@@ -20,7 +20,7 @@ export class ServicesGrid {
   async ngOnInit() {
     this.isLoading = true;
     await this.dataService.getHomeServiceGrid();
-    this.data = await this.dataService.getHomeService()
+    this.data = await this.dataService.getData('newServiceGrid', this.dataService.newServiceGrid)
     this.organizeData();
     this.dataLoaded.emit();
   }
@@ -42,9 +42,5 @@ export class ServicesGrid {
     this.selectedService.set(index);
     // Add analytics or navigation logic here
   }
-  getSanitizedSvg(htm: string): SafeHtml {
-    // Clean up the SVG string if needed (remove extra whitespace/newlines)
-    const cleanedIcon = htm?.replace(/\s+/g, ' ').trim();
-    return this.sanitizer.bypassSecurityTrustHtml(cleanedIcon);
-  }
+
 }

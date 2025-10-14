@@ -35,7 +35,7 @@ currentSlideIndex = 0;
   }
  async loadSliderData() {
     try {
-      await this.dataService.getHero();
+      await this.dataService.getData('sliders', this.dataService.slider);
       setTimeout(() => {
         this.initSwiper();
       }, 3000);
@@ -66,15 +66,15 @@ currentSlideIndex = 0;
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',
       },
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        type: 'bullets',
-        dynamicMainBullets: 3,
-        renderBullet: function (index, className) {
-          return '<span class="' + className + '">'  + '</span>';
-        },
-      },
+      // pagination: {
+      //   el: '.swiper-pagination',
+      //   clickable: true,
+      //   type: 'bullets',
+      //   dynamicMainBullets: 3,
+      //   renderBullet: function (index, className) {
+      //     return '<span class="' + className + '">'  + '</span>';
+      //   },
+      // },
       on: {
         init: () => {
           this.updateCurrentSlideIndex();

@@ -183,7 +183,7 @@
   height: 12px;
   border-radius: 50%;
   border: none;
-  background: var(--gray-300);
+  background: var(--primary-light);
   cursor: pointer;
   transition: all var(--transition-fast);
 
@@ -193,7 +193,7 @@
   }
 
   &:hover {
-    background: var(--primary-color);
+    background: var(--orange-accent);
   }
 }
 

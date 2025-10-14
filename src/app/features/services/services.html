@@ -31,7 +31,7 @@
       <div class="services-grid">
         @for( service of this.serviceData.servicesGridSection.servicesGrid; track service){
         <div class="service-item">
-          <div class="service-icon" [innerHtml]="getSanitizedSvg(service.img)">
+          <div class="service-icon" [innerHtml]="this.dataService.getSanitizedSvg(service.img)">
           </div>
           <h3>{{service.name}}</h3>
           <p>{{service.desc}}</p>
@@ -54,7 +54,7 @@
       <div class="cta-content">
         <h2>{{this.serviceData?.cta.title}}</h2>
         <p>{{this.serviceData?.cta.subtitle}}</p>
-        <a routerLink="this.serviceData?.cta.route.routeLink" class="btn btn-primary">{{this.serviceData?.cta.route?.text}}</a>
+        <a routerLink="{{this.serviceData?.cta.route.routeLink}}" class="btn btn-secondary">{{this.serviceData?.cta.route?.text}}</a>
       </div>
     </div>
   </section>

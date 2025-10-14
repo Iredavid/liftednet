@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DataService } from '../../core/services/data';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-about',
@@ -14,14 +13,13 @@ export class About implements OnInit {
   dataService = inject(DataService);
   data: any[] = [];
   aboutData: any = {}; 
-  sanitizer = inject(DomSanitizer);
   isLoading = false
   constructor() { }
 
   async ngOnInit() {
     try {
      this.isLoading = true
-      this.data = await this.dataService.getAbout();
+      this.data = await this.dataService.getData('newAboutUs', this.dataService.abouts);
       this.organizeData();
     } catch (error) {
       console.error('Error loading about data:', error);
@@ -51,9 +49,5 @@ export class About implements OnInit {
     this.isLoading = false
   }
 
-  getSanitizedSvg(htm: string): SafeHtml {
-    // Clean up the SVG string if needed (remove extra whitespace/newlines)
-    const cleanedIcon = htm.replace(/\s+/g, ' ').trim();
-    return this.sanitizer.bypassSecurityTrustHtml(cleanedIcon);
-  }
+
 }

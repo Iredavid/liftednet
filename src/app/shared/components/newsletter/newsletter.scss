@@ -1,6 +1,6 @@
 .vendor-showcase {
   width: 100%;
-  height: clamp(300px, 60vh, 800px);
+  min-height: 30vh;
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
   position: relative;
   overflow: hidden;
@@ -27,13 +27,12 @@
 
 .vendor-showcase-header .subtitle {
   font-size: clamp(0.85rem, 2.5vw, 1.1rem);
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--white);
   margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
   max-width: min(600px, 90vw);
   margin-left: auto;
   margin-right: auto;
   line-height: 1.5;
-  // padding: 0 clamp(0.5rem, 2vw, 0); 
 }
 
 .vendor-showcase-header .view-all-btn {
@@ -41,8 +40,8 @@
   align-items: center;
   gap: clamp(0.3rem, 1vw, 0.5rem);
   padding: clamp(8px, 2vw, 12px) clamp(16px, 4vw, 28px);
-  background: white;
-  color: var(--primary-color);
+  background: var(--orange-accent);
+  color: white;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 700;
@@ -55,8 +54,7 @@
 .vendor-showcase-header .view-all-btn:hover {
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--orange-dark);
 }
 
 .vendor-showcase-header .view-all-btn::after {
@@ -70,7 +68,7 @@
 }
 
 .vendor-showcase-container {
-  // padding-bottom: clamp(1rem, 3vh, 2rem);
+  padding: clamp(1rem, 2vw, 3rem);
   flex: 1;
   width: 100%;
   // overflow: hidden;
@@ -80,7 +78,8 @@
 }
 
 .vendor-swiper-container {
-  padding: 0 clamp(1rem, 3vw, 2rem);
+  padding:  3vh, 4vw;
+
   display: flex;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
@@ -196,7 +195,7 @@
 /* Ultra-wide screens (1920px+) */
 @media (min-width: 1920px) {
   .vendor-showcase {
-    height: min(85vh, 900px);
+    min-height: 45vh
   }
   
   .vendor-swiper-container {
@@ -213,19 +212,19 @@
 /* Large desktop screens (1440px - 1919px) */
 @media (min-width: 1440px) and (max-width: 1919px) {
   .vendor-showcase {
-    height: min(70vh, 850px);
+    min-height: 55vh;
   }
   
   .swiper-slide {
     width: 600px;
-    height: 280px;
+    height: 240px;
   }
 }
 
 /* Standard desktop (1024px - 1439px) */
 @media (min-width: 1024px) and (max-width: 1439px) {
   .vendor-showcase {
-    height: 65vh;
+    min-height: 50vh;
   }
   
   .swiper-slide {
@@ -237,7 +236,7 @@
 /* Tablet landscape (768px - 1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   .vendor-showcase {
-    height: 60vh;
+    min-height: 50vh;
   }
   
   .vendor-swiper-container {
@@ -255,6 +254,8 @@
 @media (min-width: 640px) and (max-width: 767px) {
    .vendor-swiper-container {
     animation-duration: 35s;
+    
+    
   }
   
   .swiper-slide {
@@ -266,7 +267,7 @@
 /* Standard mobile (480px - 639px) */
 @media (min-width: 480px) and (max-width: 639px) {
   .vendor-showcase {
-    height:45vh;
+    height:40vh;
   }
   
   .vendor-swiper-container {
@@ -282,7 +283,7 @@
 /* Small mobile (360px - 479px) */
 @media (min-width: 360px) and (max-width: 479px) {
   .vendor-showcase {
-    height: 300px;
+    min-height: 300px
   }
   
   .vendor-swiper-container {

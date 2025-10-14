@@ -45,35 +45,34 @@ export class ProductDetail implements OnInit {
     
     if (this.requestForm.valid) {
       const formData = this.requestForm.value;
-      console.log('Form submitted:', formData);
       
-    //       // Prepare the email content
-    // const emailContent = {
-    //   html: `
-    //     <html>
-    //       <head></head>
-    //       <body>
-    //         <h1>Request for Product: ${this.product()?.name}</h1>
-    //         <p><strong>Name:</strong> ${formData.name}</p>
-    //         <p><strong>From:</strong> ${formData.email}</p>
-    //         <p><strong>Message:</strong> ${formData.message}</p>
-    //       </body>
-    //     </html>
-    //   `,
-    //   text: `Name:${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
-    //   subject: 'Product Request',    
-    //  }
-    //  this.dataService.writeToMailCollection('info@lesgilles.com', emailContent).then(() => {
-    //   this.resetForm();
-    // });
+    // Prepare the email content
+    const emailContent = {
+      html: `
+        <html>
+          <head></head>
+          <body>
+            <h1>Request for Product: ${this.product()?.name}</h1>
+            <p><strong>Name:</strong> ${formData.name}</p>
+            <p><strong>From:</strong> ${formData.email}</p>
+            <p><strong>Message:</strong> ${formData.message}</p>
+          </body>
+        </html>
+      `,
+      text: `Name:${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
+      subject: 'Product Request',    
+     }
+     this.dataService.writeToMailCollection('info@liftednetcom.com', emailContent).then(() => {
+      this.resetForm();
+    });
     }
     
     this.handleSuccess();
 
   }
   showSuccessToast() {
-    this.snackBar.open('Success message!', 'Close', {
-      duration: 3000,
+    this.snackBar.open('Request Sent!', 'Close', {
+      duration: 5000,
       panelClass: ['snackbar-success'],
        horizontalPosition: 'center',
        verticalPosition: 'top'
@@ -113,7 +112,7 @@ export class ProductDetail implements OnInit {
   }
 
   // Signals for reactive state management
-  product = signal<Product | null>(null);
+  product = signal<any>(null);
   selectedImageIndex = signal(0);
   quantity = signal(1);
   activeTab = signal(0);
@@ -157,9 +156,13 @@ export class ProductDetail implements OnInit {
 
 
   private loadProduct(id: string) {
+    
     const product = this.productService.getProductById(id);
     if (product) {
-      this.product.set(product);
+      console.log('Product found:', product.then((product) => {
+        console.log('Product:', product);
+        this.product.set(product);
+      }));
       this.error.set(null);
     } else {
       this.error.set('Product not found');

@@ -68,7 +68,7 @@
     font-weight: 700;
     margin-bottom: 1rem;
     line-height: 1.2;
-    color: white;
+    color: var(--white);
   }
 
   .hero-subtitle {
@@ -191,7 +191,7 @@
     width: 100%;
     padding: 0.875rem 1.5rem;
     font-weight: 600;
-    background-color: var(--primary-color);
+    background-color: var(--orange-accent);
     color: white;
     border: none;
     border-radius: var(--radius-md);
@@ -199,7 +199,7 @@
     transition: all var(--transition-fast);
 
     &:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background-color: var(--orange-dark);
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
@@ -287,7 +287,7 @@
       }
 
       a:hover {
-        color: var(--primary-color);
+        color: var(--orange-light);
         text-decoration: underline;
       }
 

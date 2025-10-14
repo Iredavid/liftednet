@@ -1,13 +1,14 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ProductService } from '../../../shared/services/product.service';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
 import { Product } from '../../../shared/models/product.model';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-product-list',
-  imports: [CommonModule, ProductCard],
+  imports: [CommonModule, ProductCard,FormsModule],
   templateUrl: './product-list.html',
   styleUrl: './product-list.scss'
 })
@@ -16,13 +17,20 @@ export class ProductList implements OnInit {
   private router = inject(Router);
   isFilter: boolean = false
   isLoading: boolean = false;
-
+   error = signal<unknown | boolean>(false);
+  
   @ViewChild('filterPanel') filterPanel!: ElementRef;
 
   async ngOnInit(){
+    try{
     this.isLoading = true;
     await this.productService.getProducts(); 
     this.isLoading = false;
+    } catch(error) {
+      this.isLoading = false;
+      this.error.set(true);
+      this.error.set(error);
+    }
    }
   isMobileView = window.matchMedia('(max-width: 768px)').matches;
 
@@ -54,39 +62,25 @@ export class ProductList implements OnInit {
     return product.id;
   }
 
-  isFilterActive(filterType: string, value: string): boolean {
-    const filter = this.productService.filter();
-    switch (filterType) {
-      case 'categories':
-        return filter.categories.includes(value);
-      default:
-        return false;
-    }
-  }
 
-  onCategoryChange(categoryId: string, event: Event): void {
+  onCategoryChange(categoryName: string, event: Event): void {    
     const target = event.target as HTMLInputElement;
-    const currentCategories = this.productService.filter().categories;
-    
-    if (target.checked) {
+    if(target.checked ){
       this.productService.updateFilter({
-        categories: [...currentCategories, categoryId]
-      });
-    } else {
-      this.productService.updateFilter({
-        categories: currentCategories.filter((id: string) => id !== categoryId)
-      });
+        categories: categoryName
+      });      
     }
   }
 
   onPriceRangeChange(event: Event): void {
     const target = event.target as HTMLInputElement;
-    const maxPrice = parseInt(target.value);
+    
+    const maxPrice = target.value;
     
     this.productService.updateFilter({
       priceRange: {
         min: 0,
-        max: maxPrice
+        max: Number(maxPrice)
       }
     });
   }
@@ -108,7 +102,6 @@ export class ProductList implements OnInit {
   onSortChange(event: Event): void {
     const target = event.target as HTMLSelectElement;
     const [field, direction] = target.value.split('-');
-    
     this.productService.updateSort({
       field: field as any,
       direction: direction as 'asc' | 'desc'
@@ -120,7 +113,7 @@ export class ProductList implements OnInit {
   }
 
   retryLoad(): void {
-    this.productService.loadProducts();
+    this.productService.getProducts();
   }
 
   onProductClick(product: Product): void {
@@ -134,6 +127,5 @@ export class ProductList implements OnInit {
 
   onQuickView(product: Product): void {
     // Could open a modal with product details
-    console.log('Quick view:', product);
   }
 }

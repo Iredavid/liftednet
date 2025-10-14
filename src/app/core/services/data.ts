@@ -7,11 +7,21 @@ import {
   getDocs,
   setDoc,
 } from '@angular/fire/firestore';
+import { DomSanitizer,SafeHtml } from '@angular/platform-browser';
+
+
+
+
+
+
 
 @Injectable({
   providedIn: 'root'
 })
+
+
 export class DataService {
+  sanitizer = inject(DomSanitizer);
 
   constructor(){}
   slider: any = [];
@@ -21,26 +31,31 @@ export class DataService {
   serviceGrid: any = [];
   newServiceGrid: any = [];
   newContactGrid: any = [];
+  vendors: any =[]
   db = inject(Firestore);
 
-  async getHero() {
-    try {
-      const sliderRef = collection(this.db, 'sliders');
-      const querySnapshot = await getDocs(sliderRef);
-      this.slider = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      return this.slider;
-    } catch (error) {
-      console.error('Error getting hero data:', error);
-      throw error;
-    }
+
+async getData(col:string, loArr:any) {
+  try {
+    const sliderRef = collection(this.db, col);
+    const querySnapshot = await getDocs(sliderRef);
+     loArr.length = 0;
+     querySnapshot.docs.map(doc => 
+      loArr.push({
+      id: doc.id,
+      ...doc.data()
+    }));
+    return loArr;
+  } catch (error) {
+    console.error('Error getting hero data:', error);
+    throw error;
   }
+}
+
 
   async writeToMailCollection(to: string, message: any) {
     try {
-      const collectionRef = doc(collection(this.db, 'mail'));
+      const collectionRef = doc(collection(this.db, 'productRequestMail'));
       await setDoc(collectionRef, { to, message });
     } catch (error) {
       console.error('Error writing to mail collection:', error);
@@ -48,66 +63,17 @@ export class DataService {
     }
   }
 
-  async getTestimonials() {
+  async contactEmail(to: string, message: any) {
     try {
-      // Clear existing data to avoid duplicates
-      this.testimonials = [];
-      
-      const dataRef = collection(this.db, 'newTestimonials');
-      const querySnapshot = await getDocs(dataRef);
-      
-      this.testimonials = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      
-      return this.testimonials;
+      const collectionRef = doc(collection(this.db, 'contactMail'));
+      await setDoc(collectionRef, { to, message });
+      console.log('Email sent successfully');
     } catch (error) {
-      console.error('Error getting testimonials:', error);
+      console.error('Error writing to mail collection:', error);
       throw error;
     }
   }
 
-  async getServices() {
-    try {
-      // Clear existing data to avoid duplicates
-      this.services = [];
-      
-      const dataRef = collection(this.db, 'newServices');
-      const querySnapshot = await getDocs(dataRef);
-      
-      this.services = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      
-      console.log(this.services);
-      return this.services;
-    } catch (error) {
-      console.error('Error getting services:', error);
-      throw error;
-    }
-  }
-
-  async getAbout() {
-    try {
-      // Clear existing data to avoid duplicates
-      this.abouts = [];
-      
-      const dataRef = collection(this.db, 'newAboutUs');
-      const querySnapshot = await getDocs(dataRef);
-      
-      this.abouts = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      
-      return this.abouts;
-    } catch (error) {
-      console.error('Error getting about data:', error);
-      throw error;
-    }
-  }
 
   async getHomeServiceGrid() {
     try {
@@ -130,45 +96,8 @@ export class DataService {
     }
   }
 
-  async getHomeService() {
-    try {
-      // Clear existing data to avoid duplicates
-      this.newServiceGrid = [];
-      
-      const dataRef = collection(this.db, 'newServiceGrid');
-      const querySnapshot = await getDocs(dataRef);
-      
-      this.newServiceGrid = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      
-      console.log(this.newServiceGrid);
-      return this.newServiceGrid;
-    } catch (error) {
-      console.error('Error getting home service:', error);
-      throw error;
-    }
+  getSanitizedSvg(html: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(html);
   }
-
-  async getNewContacts() {
-    try {
-      // Clear existing data to avoid duplicates
-      this.newContactGrid = [];
-      
-      const dataRef = collection(this.db, 'newContact');
-      const querySnapshot = await getDocs(dataRef);
-      
-      this.newContactGrid = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      
-      console.log(this.newContactGrid);
-      return this.newContactGrid;
-    } catch (error) {
-      console.error('Error getting new contacts:', error);
-      throw error;
-    }
-  }
+  
 }
